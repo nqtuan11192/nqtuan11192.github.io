@@ -8,11 +8,6 @@
     src: url('./assets/fonts/SVN-Heavenly.otf') format('opentype');
 }
 
-@font-face {
-    font-family: 'SVN-Heavenly-Bold';
-    src: url('./assets/fonts/SVN-Heavenly-Bold.otf') format('opentype');
-}
-
 /* Cormorant Garamond */
 @font-face {
     font-family: 'Cormorant Garamond';

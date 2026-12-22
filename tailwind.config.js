@@ -11,7 +11,6 @@ export default {
         extend: {
             fontFamily: {
                 'heavenly': ['SVN-Heavenly', 'cursive'],
-                'heavenly-bold': ['SVN-Heavenly-Bold', 'cursive'],
                 'script': ['Great Vibes', 'cursive'],
 
                 'vietnamese-script': ['Pacifico', 'cursive'],

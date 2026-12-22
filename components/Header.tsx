@@ -3,11 +3,11 @@ import { Link, useLocation } from 'react-router-dom';
 
 const navLinks = [
   // { href: '#hero', label: 'Home' },
-  { href: '/#couple', label: 'Cặp đôi', isAnchor: true },
-  { href: '/#story', label: 'Câu chuyện tình yêu', isAnchor: true },
+  { href: '/#couple', label: 'Cặp đôi' },
+  { href: '/#story', label: 'Câu chuyện tình yêu' },
   // Album and Event links removed - now using dropdowns
-  { href: '/#rsvp', label: 'Xác nhận tham dự', isAnchor: true },
-  { href: '/#guestbook', label: 'Sổ lưu bút', isAnchor: true },
+  { href: '/#rsvp', label: 'Xác nhận tham dự' },
+  { href: '/#guestbook', label: 'Sổ lưu bút' },
 ];
 
 const albumLinks = [
@@ -92,23 +92,14 @@ const Header: React.FC = () => {
         <nav className="hidden md:flex space-x-8 items-center">
           {/* First 2 items */}
           {navLinks.slice(0, 2).map((link) => (
-            link.isAnchor ? (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-white/90 hover:text-white transition-colors duration-300 font-medium text-lg"
-              >
-                {link.label}
-              </a>
-            ) : (
-              <Link
-                key={link.href}
-                to={link.href}
-                className="text-white/90 hover:text-white transition-colors duration-300 font-medium text-lg"
-              >
-                {link.label}
-              </Link>
-            )
+            <Link
+              key={link.href}
+              to={link.href}
+              onClick={handleLinkClick}
+              className="text-white/90 hover:text-white transition-colors duration-300 font-medium text-lg"
+            >
+              {link.label}
+            </Link>
           ))}
 
           {/* Album Dropdown - 3rd position */}
@@ -117,15 +108,16 @@ const Header: React.FC = () => {
             onMouseEnter={() => setIsAlbumDropdownOpen(true)}
             onMouseLeave={() => setIsAlbumDropdownOpen(false)}
           >
-            <a
-              href="/#album"
+            <Link
+              to="/#album"
+              onClick={handleLinkClick}
               className="text-white/90 hover:text-white transition-colors duration-300 font-medium text-lg flex items-center gap-1"
             >
               Album ảnh
               <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>
-            </a>
+            </Link>
             {isAlbumDropdownOpen && (
               <div className="absolute top-full left-0 mt-2 bg-rose-100 rounded-lg shadow-xl py-2 min-w-[200px] before:content-[''] before:absolute before:bottom-full before:left-0 before:right-0 before:h-2">
                 {albumLinks.map((album) => (
@@ -148,27 +140,28 @@ const Header: React.FC = () => {
             onMouseEnter={() => setIsEventDropdownOpen(true)}
             onMouseLeave={() => setIsEventDropdownOpen(false)}
           >
-            <a
-              href="/#event"
+            <Link
+              to="/#event"
+              onClick={handleLinkClick}
               className="text-white/90 hover:text-white transition-colors duration-300 font-medium text-lg flex items-center gap-1"
             >
               Thiệp mời cưới
               <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>
-            </a>
+            </Link>
             {isEventDropdownOpen && (
               <div className="absolute top-full left-0 mt-2 bg-rose-100 rounded-lg shadow-xl py-2 min-w-[240px] before:content-[''] before:absolute before:bottom-full before:left-0 before:right-0 before:h-2">
                 {eventLinks.map((event, index) => (
-                  <a
+                  <Link
                     key={index}
-                    href={event.href}
+                    to={event.href}
                     onClick={handleLinkClick}
                     className="block px-4 py-2 text-slate-700 hover:bg-rose-200 hover:text-rose-600 transition-colors duration-200"
                   >
                     <div className="font-medium text-sm">{event.label}</div>
                     <div className="text-xs text-slate-500">{event.time}</div>
-                  </a>
+                  </Link>
                 ))}
               </div>
             )}
@@ -176,23 +169,14 @@ const Header: React.FC = () => {
 
           {/* Remaining items */}
           {navLinks.slice(2).map((link) => (
-            link.isAnchor ? (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-white/90 hover:text-white transition-colors duration-300 font-medium text-lg"
-              >
-                {link.label}
-              </a>
-            ) : (
-              <Link
-                key={link.href}
-                to={link.href}
-                className="text-white/90 hover:text-white transition-colors duration-300 font-medium text-lg"
-              >
-                {link.label}
-              </Link>
-            )
+            <Link
+              key={link.href}
+              to={link.href}
+              onClick={handleLinkClick}
+              className="text-white/90 hover:text-white transition-colors duration-300 font-medium text-lg"
+            >
+              {link.label}
+            </Link>
           ))}
 
           <button
@@ -221,25 +205,14 @@ const Header: React.FC = () => {
               <nav className="flex flex-col space-y-2 px-4">
                 {/* First 2 items */}
                 {navLinks.slice(0, 2).map((link) => (
-                  link.isAnchor ? (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      onClick={handleLinkClick}
-                      className="text-white/90 hover:text-white hover:bg-rose-600/50 transition-colors duration-300 font-medium text-base py-2 px-3 rounded"
-                    >
-                      {link.label}
-                    </a>
-                  ) : (
-                    <Link
-                      key={link.href}
-                      to={link.href}
-                      onClick={handleLinkClick}
-                      className="text-white/90 hover:text-white hover:bg-rose-600/50 transition-colors duration-300 font-medium text-base py-2 px-3 rounded"
-                    >
-                      {link.label}
-                    </Link>
-                  )
+                  <Link
+                    key={link.href}
+                    to={link.href}
+                    onClick={handleLinkClick}
+                    className="text-white/90 hover:text-white hover:bg-rose-600/50 transition-colors duration-300 font-medium text-base py-2 px-3 rounded"
+                  >
+                    {link.label}
+                  </Link>
                 ))}
 
                 {/* Mobile Album Dropdown - 3rd position */}
@@ -283,15 +256,15 @@ const Header: React.FC = () => {
                   {isEventDropdownOpen && (
                     <div className="mt-1 ml-3 space-y-1">
                       {eventLinks.map((event, index) => (
-                        <a
+                        <Link
                           key={index}
-                          href={event.href}
+                          to={event.href}
                           onClick={handleLinkClick}
                           className="block text-white/80 hover:text-white hover:bg-rose-600/50 transition-colors duration-200 py-2 px-3 rounded"
                         >
                           <div className="font-medium text-sm">{event.label}</div>
                           <div className="text-xs text-white/60">{event.time}</div>
-                        </a>
+                        </Link>
                       ))}
                     </div>
                   )}
@@ -299,25 +272,14 @@ const Header: React.FC = () => {
 
                 {/* Remaining items */}
                 {navLinks.slice(2).map((link) => (
-                  link.isAnchor ? (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      onClick={handleLinkClick}
-                      className="text-white/90 hover:text-white hover:bg-rose-600/50 transition-colors duration-300 font-medium text-base py-2 px-3 rounded"
-                    >
-                      {link.label}
-                    </a>
-                  ) : (
-                    <Link
-                      key={link.href}
-                      to={link.href}
-                      onClick={handleLinkClick}
-                      className="text-white/90 hover:text-white hover:bg-rose-600/50 transition-colors duration-300 font-medium text-base py-2 px-3 rounded"
-                    >
-                      {link.label}
-                    </Link>
-                  )
+                  <Link
+                    key={link.href}
+                    to={link.href}
+                    onClick={handleLinkClick}
+                    className="text-white/90 hover:text-white hover:bg-rose-600/50 transition-colors duration-300 font-medium text-base py-2 px-3 rounded"
+                  >
+                    {link.label}
+                  </Link>
                 ))}
 
                 <button
