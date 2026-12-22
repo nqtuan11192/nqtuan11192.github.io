@@ -6,6 +6,7 @@ const navLinks = [
   { href: '/#couple', label: 'Cặp đôi' },
   { href: '/#story', label: 'Câu chuyện tình yêu' },
   // Album and Event links removed - now using dropdowns
+  { href: '/#videos', label: 'Video' },
   { href: '/#rsvp', label: 'Xác nhận tham dự' },
   { href: '/#guestbook', label: 'Sổ lưu bút' },
 ];

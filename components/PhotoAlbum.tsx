@@ -1,363 +1,317 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import Lightbox from './Lightbox';
+import { AlbumPhoto, createAlbumPhoto } from '../src/utils/imagePaths';
 
-const base = import.meta.env.BASE_URL
+interface AlbumCollection {
+  id: string;
+  shortLabel: string;
+  title: string;
+  images: AlbumPhoto[];
+}
 
-// const galleryImages1 = [
-//   { id: 0, url: `${base}images/HAN02209.JPG`, alt: 'I can conquer the world with one hand, as long as you are holding the other.' },
-//   { id: 1, url: `${base}images/HAN02292.JPG`, alt: 'Together is our favorite place to be.' },
-//   { id: 2, url: `${base}images/HAN02316.JPG`, alt: 'Together is our favorite place to be.' },
-//   { id: 3, url: `${base}images/HAN02438.JPG`, alt: 'Every love story is beautiful, but ours is my favorite.' },
-//   { id: 4, url: `${base}images/HAN02486.JPG`, alt: 'Walking side-by-side into our forever.' },
-//   { id: 5, url: `${base}images/HAN02510.JPG`, alt: 'You are my today and all of my tomorrows.' },
-//   { id: 6, url: `${base}images/HAN02613.JPG`, alt: 'A quiet moment, a lifetime of love.' },
-//   { id: 7, url: `${base}images/HAN02641.JPG`, alt: 'Finding paradise wherever you are.' },
-//   { id: 8, url: `${base}images/HAN02686.JPG`, alt: 'The best things in life are better with you.' },
-//   { id: 9, url: `${base}images/HAN02886.JPG`, alt: 'The best things in life are better with you.' },
-//   { id: 10, url: `${base}images/HAN02915.JPG`, alt: 'A glance, a smile, a love story unfolds.' },
-//   { id: 11, url: `${base}images/HAN02927.JPG`, alt: 'Two hearts, one journey.' },
-//   { id: 12, url: `${base}images/HAN03231.JPG`, alt: 'Two hearts, one journey.' },
-//   { id: 13, url: `${base}images/HAN03279.JPG`, alt: 'Lost in your eyes and the beauty of this moment.' },
-// ]
-const galleryImages1 = [
-  { id: 0, url: `${base}images/album_1/HAN02210.jpg`, alt: "Image HAN02210" },
-  { id: 1, url: `${base}images/album_1/HAN02267.jpg`, alt: "Image HAN02267" },
-  { id: 2, url: `${base}images/album_1/HAN02296.jpg`, alt: "Image HAN02296" },
-  { id: 3, url: `${base}images/album_1/HAN02313.jpg`, alt: "Image HAN02313" },
-  { id: 4, url: `${base}images/album_1/HAN02325.jpg`, alt: "Image HAN02325" },
-  { id: 5, url: `${base}images/album_1/HAN02427.jpg`, alt: "Image HAN02427" },
-  { id: 6, url: `${base}images/album_1/HAN02436.jpg`, alt: "Image HAN02436" },
-  { id: 7, url: `${base}images/album_1/HAN02452.jpg`, alt: "Image HAN02452" },
-  { id: 8, url: `${base}images/album_1/HAN02473.jpg`, alt: "Image HAN02473" },
-  { id: 9, url: `${base}images/album_1/HAN02565.jpg`, alt: "Image HAN02565" },
-
-  { id: 10, url: `${base}images/album_1/HAN02586.jpg`, alt: "Image HAN02586" },
-  // { id: 11, url: `${base}images/album_1/HAN02617.jpg`, alt: "Image HAN02617" },
-  { id: 12, url: `${base}images/album_1/HAN02641.jpg`, alt: "Image HAN02641" },
-  { id: 13, url: `${base}images/album_1/HAN02686.jpg`, alt: "Image HAN02686" },
-  { id: 14, url: `${base}images/album_1/HAN02714.jpg`, alt: "Image HAN02714" },
-  { id: 15, url: `${base}images/album_1/HAN02715.jpg`, alt: "Image HAN02715" },
-  { id: 16, url: `${base}images/album_1/HAN02719.jpg`, alt: "Image HAN02719" },
-  { id: 17, url: `${base}images/album_1/HAN02726.jpg`, alt: "Image HAN02726" },
-  { id: 18, url: `${base}images/album_1/HAN02743.jpg`, alt: "Image HAN02743" },
-  { id: 19, url: `${base}images/album_1/HAN02744.jpg`, alt: "Image HAN02744" },
-
-  { id: 20, url: `${base}images/album_1/HAN02790.jpg`, alt: "Image HAN02790" },
-  { id: 21, url: `${base}images/album_1/HAN02796.jpg`, alt: "Image HAN02796" },
-  { id: 22, url: `${base}images/album_1/HAN02814.jpg`, alt: "Image HAN02814" },
-  { id: 23, url: `${base}images/album_1/HAN02872.jpg`, alt: "Image HAN02872" },
-  { id: 24, url: `${base}images/album_1/HAN02892.jpg`, alt: "Image HAN02892" },
-  { id: 25, url: `${base}images/album_1/HAN02910.jpg`, alt: "Image HAN02910" },
-  { id: 26, url: `${base}images/album_1/HAN02917.jpg`, alt: "Image HAN02917" },
-  { id: 27, url: `${base}images/album_1/HAN02963.jpg`, alt: "Image HAN02963" },
-  { id: 28, url: `${base}images/album_1/HAN02967.jpg`, alt: "Image HAN02967" },
-  { id: 29, url: `${base}images/album_1/HAN02993.jpg`, alt: "Image HAN02993" },
-
-  { id: 30, url: `${base}images/album_1/HAN03001.jpg`, alt: "Image HAN03001" },
-  { id: 31, url: `${base}images/album_1/HAN03052.jpg`, alt: "Image HAN03052" },
-  { id: 32, url: `${base}images/album_1/HAN03061.jpg`, alt: "Image HAN03061" },
-  { id: 33, url: `${base}images/album_1/HAN03119.jpg`, alt: "Image HAN03119" },
-  { id: 34, url: `${base}images/album_1/HAN03162.jpg`, alt: "Image HAN03162" },
-  { id: 35, url: `${base}images/album_1/HAN03183.jpg`, alt: "Image HAN03183" },
-  { id: 36, url: `${base}images/album_1/HAN03207.jpg`, alt: "Image HAN03207" },
-  { id: 37, url: `${base}images/album_1/HAN03231.jpg`, alt: "Image HAN03231" },
-  { id: 38, url: `${base}images/album_1/HAN03264.jpg`, alt: "Image HAN03264" },
-  { id: 39, url: `${base}images/album_1/HAN03279.jpg`, alt: "Image HAN03279" },
+const albums: AlbumCollection[] = [
+  {
+    id: 'album-1',
+    shortLabel: 'Nhật Bản',
+    title: 'Album 1: Bộ ảnh cưới tại Nhật Bản - nơi tình yêu bắt đầu',
+    images: [
+      createAlbumPhoto(0, 'album_1/HAN02210.jpg', 'Image HAN02210'),
+      createAlbumPhoto(1, 'album_1/HAN02267.jpg', 'Image HAN02267'),
+      createAlbumPhoto(2, 'album_1/HAN02296.jpg', 'Image HAN02296'),
+      createAlbumPhoto(3, 'album_1/HAN02313.jpg', 'Image HAN02313'),
+      createAlbumPhoto(4, 'album_1/HAN02325.jpg', 'Image HAN02325'),
+      createAlbumPhoto(5, 'album_1/HAN02427.jpg', 'Image HAN02427'),
+      createAlbumPhoto(6, 'album_1/HAN02436.jpg', 'Image HAN02436'),
+      createAlbumPhoto(7, 'album_1/HAN02452.jpg', 'Image HAN02452'),
+      createAlbumPhoto(8, 'album_1/HAN02473.jpg', 'Image HAN02473'),
+      createAlbumPhoto(9, 'album_1/HAN02565.jpg', 'Image HAN02565'),
+      createAlbumPhoto(10, 'album_1/HAN02586.jpg', 'Image HAN02586'),
+      createAlbumPhoto(12, 'album_1/HAN02641.jpg', 'Image HAN02641'),
+      createAlbumPhoto(13, 'album_1/HAN02686.jpg', 'Image HAN02686'),
+      createAlbumPhoto(14, 'album_1/HAN02714.jpg', 'Image HAN02714'),
+      createAlbumPhoto(15, 'album_1/HAN02715.jpg', 'Image HAN02715'),
+      createAlbumPhoto(16, 'album_1/HAN02719.jpg', 'Image HAN02719'),
+      createAlbumPhoto(17, 'album_1/HAN02726.jpg', 'Image HAN02726'),
+      createAlbumPhoto(18, 'album_1/HAN02743.jpg', 'Image HAN02743'),
+      createAlbumPhoto(19, 'album_1/HAN02744.jpg', 'Image HAN02744'),
+      createAlbumPhoto(20, 'album_1/HAN02790.jpg', 'Image HAN02790'),
+      createAlbumPhoto(21, 'album_1/HAN02796.jpg', 'Image HAN02796'),
+      createAlbumPhoto(22, 'album_1/HAN02814.jpg', 'Image HAN02814'),
+      createAlbumPhoto(23, 'album_1/HAN02872.jpg', 'Image HAN02872'),
+      createAlbumPhoto(24, 'album_1/HAN02892.jpg', 'Image HAN02892'),
+      createAlbumPhoto(25, 'album_1/HAN02910.jpg', 'Image HAN02910'),
+      createAlbumPhoto(26, 'album_1/HAN02917.jpg', 'Image HAN02917'),
+      createAlbumPhoto(27, 'album_1/HAN02963.jpg', 'Image HAN02963'),
+      createAlbumPhoto(28, 'album_1/HAN02967.jpg', 'Image HAN02967'),
+      createAlbumPhoto(29, 'album_1/HAN02993.jpg', 'Image HAN02993'),
+      createAlbumPhoto(30, 'album_1/HAN03001.jpg', 'Image HAN03001'),
+      createAlbumPhoto(31, 'album_1/HAN03052.jpg', 'Image HAN03052'),
+      createAlbumPhoto(32, 'album_1/HAN03061.jpg', 'Image HAN03061'),
+      createAlbumPhoto(33, 'album_1/HAN03119.jpg', 'Image HAN03119'),
+      createAlbumPhoto(34, 'album_1/HAN03162.jpg', 'Image HAN03162'),
+      createAlbumPhoto(35, 'album_1/HAN03183.jpg', 'Image HAN03183'),
+      createAlbumPhoto(36, 'album_1/HAN03207.jpg', 'Image HAN03207'),
+      createAlbumPhoto(37, 'album_1/HAN03231.jpg', 'Image HAN03231'),
+      createAlbumPhoto(38, 'album_1/HAN03264.jpg', 'Image HAN03264'),
+      createAlbumPhoto(39, 'album_1/HAN03279.jpg', 'Image HAN03279'),
+    ],
+  },
+  {
+    id: 'album-2',
+    shortLabel: 'Việt Nam',
+    title: 'Album 2: Bộ ảnh cưới tại Việt Nam',
+    images: [
+      createAlbumPhoto(0, 'album_2/DMI_1726.jpg', 'Image DMI_1726'),
+      createAlbumPhoto(1, 'album_2/DMI_1856.jpg', 'Image DMI_1856'),
+      createAlbumPhoto(2, 'album_2/DMI_1868.jpg', 'Image DMI_1868'),
+      createAlbumPhoto(3, 'album_2/DMI_2496.jpg', 'Image DMI_2496'),
+      createAlbumPhoto(4, 'album_2/DMI_2877.jpg', 'Image DMI_2877'),
+      createAlbumPhoto(5, 'album_2/DMI_2923.jpg', 'Image DMI_2923'),
+      createAlbumPhoto(6, 'album_2/DMI_3001.jpg', 'Image DMI_3001'),
+      createAlbumPhoto(7, 'album_2/DMI_3044.jpg', 'Image DMI_3044'),
+      createAlbumPhoto(8, 'album_2/DMI_3574.jpg', 'Image DMI_3574'),
+      createAlbumPhoto(9, 'album_2/DMI_3802.jpg', 'Image DMI_3802'),
+      createAlbumPhoto(10, 'album_2/DMI_4090.jpg', 'Image DMI_4090'),
+      createAlbumPhoto(11, 'album_2/DMI_4092.jpg', 'Image DMI_4092'),
+      createAlbumPhoto(12, 'album_2/DMI_4152.jpg', 'Image DMI_4152'),
+      createAlbumPhoto(13, 'album_2/DMI_4269.jpg', 'Image DMI_4269'),
+      createAlbumPhoto(14, 'album_2/DMI_4365.jpg', 'Image DMI_4365'),
+      createAlbumPhoto(15, 'album_2/DMI_4387.jpg', 'Image DMI_4387'),
+      createAlbumPhoto(16, 'album_2/DMI_4544.jpg', 'Image DMI_4544'),
+      createAlbumPhoto(17, 'album_2/DMI_4575.jpg', 'Image DMI_4575'),
+      createAlbumPhoto(18, 'album_2/DMI_4604.JPG', 'Image DMI_4604'),
+      createAlbumPhoto(19, 'album_2/DMI_4696.jpg', 'Image DMI_4696'),
+      createAlbumPhoto(20, 'album_2/DMI_4831.jpg', 'Image DMI_4831'),
+      createAlbumPhoto(21, 'album_2/DMI_4904.jpg', 'Image DMI_4904'),
+      createAlbumPhoto(22, 'album_2/DMI_4922.JPG', 'Image DMI_4922'),
+      createAlbumPhoto(23, 'album_2/DMI_4967.jpg', 'Image DMI_4967'),
+      createAlbumPhoto(24, 'album_2/DMI_4987.jpg', 'Image DMI_4987'),
+      createAlbumPhoto(25, 'album_2/DMI_5099.jpg', 'Image DMI_5099'),
+      createAlbumPhoto(26, 'album_2/DMI_5230.jpg', 'Image DMI_5230'),
+      createAlbumPhoto(27, 'album_2/DMI_5303.jpg', 'Image DMI_5303'),
+      createAlbumPhoto(28, 'album_2/DMI_5435.jpg', 'Image DMI_5435'),
+      createAlbumPhoto(29, 'album_2/DMI_5463.jpg', 'Image DMI_5463'),
+      createAlbumPhoto(30, 'album_2/DMI_5705.jpg', 'Image DMI_5705'),
+      createAlbumPhoto(31, 'album_2/DMI_5757.jpg', 'Image DMI_5757'),
+      createAlbumPhoto(32, 'album_2/DMI_5874.jpg', 'Image DMI_5874'),
+      createAlbumPhoto(33, 'album_2/DMI_5930.jpg', 'Image DMI_5930'),
+      createAlbumPhoto(34, 'album_2/DMI_5938.jpg', 'Image DMI_5938'),
+      createAlbumPhoto(35, 'album_2/DMI_6184.jpg', 'Image DMI_6184'),
+    ],
+  },
+  {
+    id: 'album-3',
+    shortLabel: 'Chuyến đi',
+    title: 'Album 3: Những chuyến đi bên nhau',
+    images: [
+      createAlbumPhoto(0, 'album_3/IMG_0118.jpg', 'Image IMG_0118'),
+      createAlbumPhoto(1, 'album_3/IMG_0215.jpg', 'Image IMG_0215'),
+      createAlbumPhoto(2, 'album_3/IMG_0420.jpg', 'Image IMG_0420'),
+      createAlbumPhoto(3, 'album_3/IMG_0445.jpg', 'Image IMG_0445'),
+      createAlbumPhoto(4, 'album_3/IMG_0476.jpg', 'Image IMG_0476'),
+      createAlbumPhoto(5, 'album_3/IMG_0499.jpg', 'Image IMG_0499'),
+      createAlbumPhoto(6, 'album_3/IMG_0507.jpg', 'Image IMG_0507'),
+      createAlbumPhoto(7, 'album_3/IMG_0520.jpg', 'Image IMG_0520'),
+      createAlbumPhoto(8, 'album_3/IMG_0563.jpg', 'Image IMG_0563'),
+      createAlbumPhoto(9, 'album_3/IMG_0656.jpg', 'Image IMG_0656'),
+      createAlbumPhoto(10, 'album_3/IMG_0683.jpg', 'Image IMG_0683'),
+      createAlbumPhoto(11, 'album_3/IMG_0717.jpg', 'Image IMG_0717'),
+      createAlbumPhoto(12, 'album_3/IMG_0993.jpg', 'Image IMG_0993'),
+      createAlbumPhoto(13, 'album_3/IMG_1071.jpg', 'Image IMG_1071'),
+      createAlbumPhoto(14, 'album_3/IMG_1545.jpg', 'Image IMG_1545'),
+      createAlbumPhoto(15, 'album_3/IMG_1554.jpg', 'Image IMG_1554'),
+      createAlbumPhoto(16, 'album_3/IMG_1601.jpg', 'Image IMG_1601'),
+      createAlbumPhoto(17, 'album_3/IMG_1824.jpg', 'Image IMG_1824'),
+      createAlbumPhoto(18, 'album_3/IMG_2026.jpg', 'Image IMG_2026'),
+      createAlbumPhoto(19, 'album_3/IMG_2326.jpg', 'Image IMG_2326'),
+      createAlbumPhoto(20, 'album_3/IMG_2349.jpg', 'Image IMG_2349'),
+      createAlbumPhoto(21, 'album_3/IMG_2578.jpg', 'Image IMG_2578'),
+      createAlbumPhoto(22, 'album_3/IMG_2760.jpg', 'Image IMG_2760'),
+      createAlbumPhoto(23, 'album_3/IMG_2810.jpg', 'Image IMG_2810'),
+      createAlbumPhoto(24, 'album_3/IMG_2839.jpg', 'Image IMG_2839'),
+      createAlbumPhoto(25, 'album_3/IMG_2840.jpg', 'Image IMG_2840'),
+      createAlbumPhoto(26, 'album_3/IMG_2907.jpg', 'Image IMG_2907'),
+      createAlbumPhoto(27, 'album_3/IMG_2920.jpg', 'Image IMG_2920'),
+      createAlbumPhoto(28, 'album_3/IMG_2923.jpg', 'Image IMG_2923'),
+      createAlbumPhoto(29, 'album_3/IMG_4913.jpg', 'Image IMG_4913'),
+      createAlbumPhoto(30, 'album_3/IMG_5344.jpg', 'Image IMG_5344'),
+      createAlbumPhoto(31, 'album_3/IMG_5347.jpg', 'Image IMG_5347'),
+      createAlbumPhoto(32, 'album_3/IMG_5417.jpg', 'Image IMG_5417'),
+      createAlbumPhoto(33, 'album_3/IMG_5499.jpg', 'Image IMG_5499'),
+      createAlbumPhoto(34, 'album_3/IMG_5797.jpg', 'Image IMG_5797'),
+      createAlbumPhoto(35, 'album_3/IMG_6009.jpg', 'Image IMG_6009'),
+      createAlbumPhoto(36, 'album_3/IMG_6097.jpg', 'Image IMG_6097'),
+      createAlbumPhoto(37, 'album_3/IMG_6784.jpg', 'Image IMG_6784'),
+      createAlbumPhoto(38, 'album_3/IMG_7167.jpg', 'Image IMG_7167'),
+      createAlbumPhoto(39, 'album_3/IMG_7266.jpg', 'Image IMG_7266'),
+      createAlbumPhoto(40, 'album_3/IMG_7420.jpg', 'Image IMG_7420'),
+      createAlbumPhoto(41, 'd3c91715-c1c5-4570-b17d-d671b7a54088.jpeg', 'Kỷ niệm chuyến đi'),
+    ],
+  },
+  {
+    id: 'album-4',
+    shortLabel: 'Yên Bái',
+    title: 'Album 4: Ngày trọng đại tại Yên Bái',
+    images: [
+      createAlbumPhoto(0, 'album_4/DAL00003.jpg', 'Image DAL00003'),
+      createAlbumPhoto(1, 'album_4/DAL00116.jpg', 'Image DAL00116'),
+      createAlbumPhoto(2, 'album_4/DAL00228.jpg', 'Image DAL00228'),
+      createAlbumPhoto(3, 'album_4/DAL00252.jpg', 'Image DAL00252'),
+      createAlbumPhoto(4, 'album_4/DAL00312.jpg', 'Image DAL00312'),
+      createAlbumPhoto(5, 'album_4/DAL00411.jpg', 'Image DAL00411'),
+      createAlbumPhoto(6, 'album_4/DAL00453.jpg', 'Image DAL00453'),
+      createAlbumPhoto(7, 'album_4/DAL00474.jpg', 'Image DAL00474'),
+      createAlbumPhoto(8, 'album_4/DAL00488.jpg', 'Image DAL00488'),
+      createAlbumPhoto(9, 'album_4/DAL00543.jpg', 'Image DAL00543'),
+      createAlbumPhoto(10, 'album_4/DAL00567.jpg', 'Image DAL00567'),
+      createAlbumPhoto(11, 'album_4/DAL00608.jpg', 'Image DAL00608'),
+      createAlbumPhoto(12, 'album_4/DAL00804.jpg', 'Image DAL00804'),
+      createAlbumPhoto(13, 'album_4/DAL00847.jpg', 'Image DAL00847'),
+      createAlbumPhoto(14, 'album_4/DAL00897.jpg', 'Image DAL00897'),
+      createAlbumPhoto(15, 'album_4/DAL00913.jpg', 'Image DAL00913'),
+      createAlbumPhoto(16, 'album_4/DAL00934.jpg', 'Image DAL00934'),
+      createAlbumPhoto(17, 'album_4/DAL00986.jpg', 'Image DAL00986'),
+      createAlbumPhoto(18, 'album_4/DAL01014.jpg', 'Image DAL01014'),
+      createAlbumPhoto(19, 'album_4/DAL01034.jpg', 'Image DAL01034'),
+      createAlbumPhoto(20, 'album_4/DAL01150.jpg', 'Image DAL01150'),
+      createAlbumPhoto(21, 'album_4/DAL01222.jpg', 'Image DAL01222'),
+      createAlbumPhoto(22, 'album_4/DAL01243.jpg', 'Image DAL01243'),
+      createAlbumPhoto(23, 'album_4/DAL01266.jpg', 'Image DAL01266'),
+      createAlbumPhoto(24, 'album_4/DAL01277.jpg', 'Image DAL01277'),
+      createAlbumPhoto(25, 'album_4/DAL01312.jpg', 'Image DAL01312'),
+      createAlbumPhoto(26, 'album_4/DAL01320.jpg', 'Image DAL01320'),
+      createAlbumPhoto(27, 'album_4/DAL01455.jpg', 'Image DAL01455'),
+      createAlbumPhoto(28, 'album_4/DAL01680.jpg', 'Image DAL01680'),
+      createAlbumPhoto(29, 'album_4/DAL01755.jpg', 'Image DAL01755'),
+      createAlbumPhoto(30, 'album_4/DAL01764.jpg', 'Image DAL01764'),
+      createAlbumPhoto(31, 'album_4/DAL01806.jpg', 'Image DAL01806'),
+      createAlbumPhoto(32, 'album_4/DAL01854.jpg', 'Image DAL01854'),
+      createAlbumPhoto(33, 'album_4/DAL01983.jpg', 'Image DAL01983'),
+      createAlbumPhoto(34, 'album_4/DAL02019.jpg', 'Image DAL02019'),
+      createAlbumPhoto(35, 'album_4/DAL02065.jpg', 'Image DAL02065'),
+      createAlbumPhoto(36, 'album_4/DAL02094.jpg', 'Image DAL02094'),
+    ],
+  },
+  {
+    id: 'album-5',
+    shortLabel: 'Hà Nội',
+    title: 'Album 5: Ngày trọng đại tại Hà Nội',
+    images: [
+      createAlbumPhoto(0, 'album_5/A1_05771.jpg', 'Image A1_05771'),
+      createAlbumPhoto(1, 'album_5/BAO06080.jpg', 'Image BAO06080'),
+      createAlbumPhoto(2, 'album_5/BAO06543.jpg', 'Image BAO06543'),
+      createAlbumPhoto(3, 'album_5/BAO06556.jpg', 'Image BAO06556'),
+      createAlbumPhoto(4, 'album_5/LMD02570.jpg', 'Image LMD02570'),
+      createAlbumPhoto(5, 'album_5/MRI06052.jpg', 'Image MRI06052'),
+      createAlbumPhoto(6, 'album_5/MRI06277.jpg', 'Image MRI06277'),
+      createAlbumPhoto(7, 'album_5/MRI06987.jpg', 'Image MRI06987'),
+      createAlbumPhoto(8, 'album_5/MRI06996.jpg', 'Image MRI06996'),
+      createAlbumPhoto(9, 'album_5/MRI07308.jpg', 'Image MRI07308'),
+      createAlbumPhoto(10, 'album_5/MRI07548.jpg', 'Image MRI07548'),
+      createAlbumPhoto(11, 'album_5/MRI07776.jpg', 'Image MRI07776'),
+    ],
+  },
 ];
 
-
-
-// Second gallery - you can add different images here
-const galleryImages2 = [
-  { id: 0, url: `${base}images/album_2/DMI_1726.jpg`, alt: "Image DMI_1726" },
-  { id: 1, url: `${base}images/album_2/DMI_1856.jpg`, alt: "Image DMI_1856" },
-  { id: 2, url: `${base}images/album_2/DMI_1868.jpg`, alt: "Image DMI_1868" },
-  { id: 3, url: `${base}images/album_2/DMI_2496.jpg`, alt: "Image DMI_2496" },
-  { id: 4, url: `${base}images/album_2/DMI_2877.jpg`, alt: "Image DMI_2877" },
-  { id: 5, url: `${base}images/album_2/DMI_2923.jpg`, alt: "Image DMI_2923" },
-  { id: 6, url: `${base}images/album_2/DMI_3001.jpg`, alt: "Image DMI_3001" },
-  { id: 7, url: `${base}images/album_2/DMI_3044.jpg`, alt: "Image DMI_3044" },
-  { id: 8, url: `${base}images/album_2/DMI_3574.jpg`, alt: "Image DMI_3574" },
-  { id: 9, url: `${base}images/album_2/DMI_3802.jpg`, alt: "Image DMI_3802" },
-
-  { id: 10, url: `${base}images/album_2/DMI_4090.jpg`, alt: "Image DMI_4090" },
-  { id: 11, url: `${base}images/album_2/DMI_4092.jpg`, alt: "Image DMI_4092" },
-  { id: 12, url: `${base}images/album_2/DMI_4152.jpg`, alt: "Image DMI_4152" },
-  { id: 13, url: `${base}images/album_2/DMI_4269.jpg`, alt: "Image DMI_4269" },
-  { id: 14, url: `${base}images/album_2/DMI_4365.jpg`, alt: "Image DMI_4365" },
-  { id: 15, url: `${base}images/album_2/DMI_4387.jpg`, alt: "Image DMI_4387" },
-  { id: 16, url: `${base}images/album_2/DMI_4544.jpg`, alt: "Image DMI_4544" },
-  { id: 17, url: `${base}images/album_2/DMI_4575.jpg`, alt: "Image DMI_4575" },
-  { id: 18, url: `${base}images/album_2/DMI_4604.JPG`, alt: "Image DMI_4604" },   // NEW
-  { id: 19, url: `${base}images/album_2/DMI_4696.jpg`, alt: "Image DMI_4696" },
-
-  { id: 20, url: `${base}images/album_2/DMI_4831.jpg`, alt: "Image DMI_4831" },
-  { id: 21, url: `${base}images/album_2/DMI_4904.jpg`, alt: "Image DMI_4904" },
-  { id: 22, url: `${base}images/album_2/DMI_4922.JPG`, alt: "Image DMI_4922" },  // NEW
-  { id: 23, url: `${base}images/album_2/DMI_4967.jpg`, alt: "Image DMI_4967" },
-  { id: 24, url: `${base}images/album_2/DMI_4987.jpg`, alt: "Image DMI_4987" },
-  { id: 25, url: `${base}images/album_2/DMI_5099.jpg`, alt: "Image DMI_5099" },
-  { id: 26, url: `${base}images/album_2/DMI_5230.jpg`, alt: "Image DMI_5230" },
-  { id: 27, url: `${base}images/album_2/DMI_5303.jpg`, alt: "Image DMI_5303" },
-  { id: 28, url: `${base}images/album_2/DMI_5435.jpg`, alt: "Image DMI_5435" },
-  { id: 29, url: `${base}images/album_2/DMI_5463.jpg`, alt: "Image DMI_5463" },
-
-  { id: 30, url: `${base}images/album_2/DMI_5705.jpg`, alt: "Image DMI_5705" },
-  { id: 31, url: `${base}images/album_2/DMI_5757.jpg`, alt: "Image DMI_5757" },
-  { id: 32, url: `${base}images/album_2/DMI_5874.jpg`, alt: "Image DMI_5874" },
-  { id: 33, url: `${base}images/album_2/DMI_5930.jpg`, alt: "Image DMI_5930" },
-  { id: 34, url: `${base}images/album_2/DMI_5938.jpg`, alt: "Image DMI_5938" },
-  { id: 35, url: `${base}images/album_2/DMI_6184.jpg`, alt: "Image DMI_6184" },
-];
-
-
-
-// Third gallery
-const galleryImages3 = [
-  { id: 0, url: `${base}images/album_3/IMG_0118.jpg`, alt: "Image IMG_0118" },
-  { id: 1, url: `${base}images/album_3/IMG_0215.jpg`, alt: "Image IMG_0215" },
-  { id: 2, url: `${base}images/album_3/IMG_0420.jpg`, alt: "Image IMG_0420" },
-  { id: 3, url: `${base}images/album_3/IMG_0445.jpg`, alt: "Image IMG_0445" },
-  { id: 4, url: `${base}images/album_3/IMG_0476.jpg`, alt: "Image IMG_0476" },
-  { id: 5, url: `${base}images/album_3/IMG_0499.jpg`, alt: "Image IMG_0499" },
-  { id: 6, url: `${base}images/album_3/IMG_0507.jpg`, alt: "Image IMG_0507" },
-  { id: 7, url: `${base}images/album_3/IMG_0520.jpg`, alt: "Image IMG_0520" },
-  { id: 8, url: `${base}images/album_3/IMG_0563.jpg`, alt: "Image IMG_0563" },
-  { id: 9, url: `${base}images/album_3/IMG_0656.jpg`, alt: "Image IMG_0656" },
-
-  { id: 10, url: `${base}images/album_3/IMG_0683.jpg`, alt: "Image IMG_0683" },
-  { id: 11, url: `${base}images/album_3/IMG_0717.jpg`, alt: "Image IMG_0717" },
-  { id: 12, url: `${base}images/album_3/IMG_0993.jpg`, alt: "Image IMG_0993" },
-  { id: 13, url: `${base}images/album_3/IMG_1071.jpg`, alt: "Image IMG_1071" },
-  { id: 14, url: `${base}images/album_3/IMG_1545.jpg`, alt: "Image IMG_1545" },
-  { id: 15, url: `${base}images/album_3/IMG_1554.jpg`, alt: "Image IMG_1554" },
-  { id: 16, url: `${base}images/album_3/IMG_1601.jpg`, alt: "Image IMG_1601" },
-  { id: 17, url: `${base}images/album_3/IMG_1824.jpg`, alt: "Image IMG_1824" },
-  { id: 18, url: `${base}images/album_3/IMG_2026.jpg`, alt: "Image IMG_2026" },
-  { id: 19, url: `${base}images/album_3/IMG_2326.jpg`, alt: "Image IMG_2326" },
-
-  { id: 20, url: `${base}images/album_3/IMG_2349.jpg`, alt: "Image IMG_2349" },
-  { id: 21, url: `${base}images/album_3/IMG_2578.jpg`, alt: "Image IMG_2578" },
-  { id: 22, url: `${base}images/album_3/IMG_2760.jpg`, alt: "Image IMG_2760" },
-  { id: 23, url: `${base}images/album_3/IMG_2810.jpg`, alt: "Image IMG_2810" },
-  { id: 24, url: `${base}images/album_3/IMG_2839.jpg`, alt: "Image IMG_2839" },
-  { id: 25, url: `${base}images/album_3/IMG_2840.jpg`, alt: "Image IMG_2840" },
-  { id: 26, url: `${base}images/album_3/IMG_2907.jpg`, alt: "Image IMG_2907" },
-  { id: 27, url: `${base}images/album_3/IMG_2920.jpg`, alt: "Image IMG_2920" },
-  { id: 28, url: `${base}images/album_3/IMG_2923.jpg`, alt: "Image IMG_2923" },
-  { id: 29, url: `${base}images/album_3/IMG_4913.jpg`, alt: "Image IMG_4913" },
-
-  { id: 30, url: `${base}images/album_3/IMG_5344.jpg`, alt: "Image IMG_5344" },
-  { id: 31, url: `${base}images/album_3/IMG_5347.jpg`, alt: "Image IMG_5347" },
-  { id: 32, url: `${base}images/album_3/IMG_5417.jpg`, alt: "Image IMG_5417" },
-  { id: 33, url: `${base}images/album_3/IMG_5499.jpg`, alt: "Image IMG_5499" },
-  { id: 34, url: `${base}images/album_3/IMG_5797.jpg`, alt: "Image IMG_5797" },
-  { id: 35, url: `${base}images/album_3/IMG_6009.jpg`, alt: "Image IMG_6009" },
-  { id: 36, url: `${base}images/album_3/IMG_6097.jpg`, alt: "Image IMG_6097" },
-  { id: 37, url: `${base}images/album_3/IMG_6784.jpg`, alt: "Image IMG_6784" },
-  { id: 38, url: `${base}images/album_3/IMG_7167.jpg`, alt: "Image IMG_7167" },
-  { id: 39, url: `${base}images/album_3/IMG_7266.jpg`, alt: "Image IMG_7266" },
-
-  { id: 40, url: `${base}images/album_3/IMG_7420.jpg`, alt: "Image IMG_7420" },
-  { id: 41, url: `${base}images/d3c91715-c1c5-4570-b17d-d671b7a54088.jpeg`, alt: "" },
-];
-
-// Fourth gallery
-const galleryImages4 = [
-  { id: 0, url: `${base}images/album_4/DAL00003.jpg`, alt: "Image DAL00003" },
-  { id: 1, url: `${base}images/album_4/DAL00116.jpg`, alt: "Image DAL00116" },
-  { id: 2, url: `${base}images/album_4/DAL00228.jpg`, alt: "Image DAL00228" },
-  { id: 3, url: `${base}images/album_4/DAL00252.jpg`, alt: "Image DAL00252" },
-  { id: 4, url: `${base}images/album_4/DAL00312.jpg`, alt: "Image DAL00312" },
-  { id: 5, url: `${base}images/album_4/DAL00411.jpg`, alt: "Image DAL00411" },
-  { id: 6, url: `${base}images/album_4/DAL00453.jpg`, alt: "Image DAL00453" },
-  { id: 7, url: `${base}images/album_4/DAL00474.jpg`, alt: "Image DAL00474" },
-  { id: 8, url: `${base}images/album_4/DAL00488.jpg`, alt: "Image DAL00488" },
-  { id: 9, url: `${base}images/album_4/DAL00543.jpg`, alt: "Image DAL00543" },
-
-  { id: 10, url: `${base}images/album_4/DAL00567.jpg`, alt: "Image DAL00567" },
-  { id: 11, url: `${base}images/album_4/DAL00608.jpg`, alt: "Image DAL00608" },
-  { id: 12, url: `${base}images/album_4/DAL00804.jpg`, alt: "Image DAL00804" },
-  { id: 13, url: `${base}images/album_4/DAL00847.jpg`, alt: "Image DAL00847" },
-  { id: 14, url: `${base}images/album_4/DAL00897.jpg`, alt: "Image DAL00897" },
-  { id: 15, url: `${base}images/album_4/DAL00913.jpg`, alt: "Image DAL00913" },
-  { id: 16, url: `${base}images/album_4/DAL00934.jpg`, alt: "Image DAL00934" },
-  { id: 17, url: `${base}images/album_4/DAL00986.jpg`, alt: "Image DAL00986" },
-  { id: 18, url: `${base}images/album_4/DAL01014.jpg`, alt: "Image DAL01014" },
-  { id: 19, url: `${base}images/album_4/DAL01034.jpg`, alt: "Image DAL01034" },
-
-  { id: 20, url: `${base}images/album_4/DAL01150.jpg`, alt: "Image DAL01150" },
-  { id: 21, url: `${base}images/album_4/DAL01222.jpg`, alt: "Image DAL01222" },
-  { id: 22, url: `${base}images/album_4/DAL01243.jpg`, alt: "Image DAL01243" },
-  { id: 23, url: `${base}images/album_4/DAL01266.jpg`, alt: "Image DAL01266" },
-  { id: 24, url: `${base}images/album_4/DAL01277.jpg`, alt: "Image DAL01277" },
-  { id: 25, url: `${base}images/album_4/DAL01312.jpg`, alt: "Image DAL01312" },
-  { id: 26, url: `${base}images/album_4/DAL01320.jpg`, alt: "Image DAL01320" },
-  { id: 27, url: `${base}images/album_4/DAL01455.jpg`, alt: "Image DAL01455" },
-  { id: 28, url: `${base}images/album_4/DAL01680.jpg`, alt: "Image DAL01680" },
-  { id: 29, url: `${base}images/album_4/DAL01755.jpg`, alt: "Image DAL01755" },
-
-  { id: 30, url: `${base}images/album_4/DAL01764.jpg`, alt: "Image DAL01764" },
-  { id: 31, url: `${base}images/album_4/DAL01806.jpg`, alt: "Image DAL01806" },
-  { id: 32, url: `${base}images/album_4/DAL01854.jpg`, alt: "Image DAL01854" },
-  { id: 33, url: `${base}images/album_4/DAL01983.jpg`, alt: "Image DAL01983" },
-  { id: 34, url: `${base}images/album_4/DAL02019.jpg`, alt: "Image DAL02019" },
-  { id: 35, url: `${base}images/album_4/DAL02065.jpg`, alt: "Image DAL02065" },
-  { id: 36, url: `${base}images/album_4/DAL02094.jpg`, alt: "Image DAL02094" },
-];
-
-// Fifth gallery
-const galleryImages5 = [
-  { id: 0, url: `${base}images/album_5/A1_05771.jpg`, alt: "Image A1_05771" },
-  { id: 1, url: `${base}images/album_5/BAO06080.jpg`, alt: "Image BAO06080" },
-  { id: 2, url: `${base}images/album_5/BAO06543.jpg`, alt: "Image BAO06543" },
-  { id: 3, url: `${base}images/album_5/BAO06556.jpg`, alt: "Image BAO06556" },
-  { id: 4, url: `${base}images/album_5/LMD02570.jpg`, alt: "Image LMD02570" },
-  { id: 5, url: `${base}images/album_5/MRI06052.jpg`, alt: "Image MRI06052" },
-  { id: 6, url: `${base}images/album_5/MRI06277.jpg`, alt: "Image MRI06277" },
-  { id: 7, url: `${base}images/album_5/MRI06987.jpg`, alt: "Image MRI06987" },
-  { id: 8, url: `${base}images/album_5/MRI06996.jpg`, alt: "Image MRI06996" },
-  { id: 9, url: `${base}images/album_5/MRI07308.jpg`, alt: "Image MRI07308" },
-  { id: 10, url: `${base}images/album_5/MRI07548.jpg`, alt: "Image MRI07548" },
-  { id: 11, url: `${base}images/album_5/MRI07776.jpg`, alt: "Image MRI07776" },
-];
-
-// export default galleryImages
-
+const TOTAL_IMAGES = albums.reduce((sum, album) => sum + album.images.length, 0);
 
 const PhotoAlbum: React.FC = () => {
-  const [currentImageIndex1, setCurrentImageIndex1] = useState<number | null>(null);
-  const [currentImageIndex2, setCurrentImageIndex2] = useState<number | null>(null);
-  const [currentImageIndex3, setCurrentImageIndex3] = useState<number | null>(null);
-  const [currentImageIndex4, setCurrentImageIndex4] = useState<number | null>(null);
-  const [currentImageIndex5, setCurrentImageIndex5] = useState<number | null>(null);
+  const location = useLocation();
+  const [activeTab, setActiveTab] = useState<string>('all');
+  const [lightboxState, setLightboxState] = useState<{
+    albumId: string;
+    index: number;
+  } | null>(null);
 
-  const openLightbox1 = (index: number) => {
-    setCurrentImageIndex1(index);
+  const albumTopRef = useRef<HTMLDivElement>(null);
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  // Sync active tab when navigating via hash (e.g. /album#album-4)
+  useEffect(() => {
+    const hashId = location.hash.replace('#', '');
+    if (hashId && albums.some((a) => a.id === hashId)) {
+      setActiveTab(hashId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [location.hash]);
+
+  const tabItems = [
+    { id: 'all', label: 'Tất cả', count: TOTAL_IMAGES },
+    ...albums.map((a) => ({ id: a.id, label: a.shortLabel, count: a.images.length })),
+  ];
+
+  const handleTabSelect = (tabId: string) => {
+    setActiveTab(tabId);
+    const btn = tabRefs.current[tabId];
+    if (btn) {
+      btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+    }
+    if (albumTopRef.current) {
+      const rect = albumTopRef.current.getBoundingClientRect();
+      if (rect.top < 64) {
+        const targetY = window.scrollY + rect.top - 72;
+        window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+      }
+    }
   };
 
-  const closeLightbox1 = () => {
-    setCurrentImageIndex1(null);
+  const handleTabKeyDown = (e: React.KeyboardEvent, currentIdx: number) => {
+    let nextIdx: number | null = null;
+    if (e.key === 'ArrowRight') nextIdx = (currentIdx + 1) % tabItems.length;
+    else if (e.key === 'ArrowLeft') nextIdx = (currentIdx - 1 + tabItems.length) % tabItems.length;
+    else if (e.key === 'Home') nextIdx = 0;
+    else if (e.key === 'End') nextIdx = tabItems.length - 1;
+
+    if (nextIdx !== null) {
+      e.preventDefault();
+      const targetTab = tabItems[nextIdx];
+      handleTabSelect(targetTab.id);
+      tabRefs.current[targetTab.id]?.focus();
+    }
   };
 
-  const goToNext1 = () => {
-    if (currentImageIndex1 === null) return;
-    setCurrentImageIndex1((prevIndex) => (prevIndex! + 1) % galleryImages1.length);
+  const visibleAlbums =
+    activeTab === 'all' ? albums : albums.filter((album) => album.id === activeTab);
+
+  const activeLightboxAlbum = lightboxState
+    ? albums.find((a) => a.id === lightboxState.albumId)
+    : null;
+
+  const openLightbox = (albumId: string, index: number) => {
+    setLightboxState({ albumId, index });
   };
 
-  const goToPrevious1 = () => {
-    if (currentImageIndex1 === null) return;
-    setCurrentImageIndex1((prevIndex) => (prevIndex! + galleryImages1.length - 1) % galleryImages1.length);
+  const closeLightbox = () => setLightboxState(null);
+
+  const goToNext = () => {
+    if (!lightboxState || !activeLightboxAlbum) return;
+    setLightboxState({
+      albumId: lightboxState.albumId,
+      index: (lightboxState.index + 1) % activeLightboxAlbum.images.length,
+    });
   };
 
-  const goToImage1 = (index: number) => {
-    setCurrentImageIndex1(index);
+  const goToPrevious = () => {
+    if (!lightboxState || !activeLightboxAlbum) return;
+    setLightboxState({
+      albumId: lightboxState.albumId,
+      index:
+        (lightboxState.index - 1 + activeLightboxAlbum.images.length) %
+        activeLightboxAlbum.images.length,
+    });
   };
 
-  // Second gallery functions
-  const openLightbox2 = (index: number) => {
-    setCurrentImageIndex2(index);
+  const goToImage = (index: number) => {
+    if (!lightboxState) return;
+    setLightboxState({ albumId: lightboxState.albumId, index });
   };
-
-  const closeLightbox2 = () => {
-    setCurrentImageIndex2(null);
-  };
-
-  const goToNext2 = () => {
-    if (currentImageIndex2 === null) return;
-    setCurrentImageIndex2((prevIndex) => (prevIndex! + 1) % galleryImages2.length);
-  };
-
-  const goToPrevious2 = () => {
-    if (currentImageIndex2 === null) return;
-    setCurrentImageIndex2((prevIndex) => (prevIndex! + galleryImages2.length - 1) % galleryImages2.length);
-  };
-
-  const goToImage2 = (index: number) => {
-    setCurrentImageIndex2(index);
-  };
-
-  // Third gallery functions
-  const openLightbox3 = (index: number) => {
-    setCurrentImageIndex3(index);
-  };
-
-  const closeLightbox3 = () => {
-    setCurrentImageIndex3(null);
-  };
-
-  const goToNext3 = () => {
-    if (currentImageIndex3 === null) return;
-    setCurrentImageIndex3((prevIndex) => (prevIndex! + 1) % galleryImages3.length);
-  };
-
-  const goToPrevious3 = () => {
-    if (currentImageIndex3 === null) return;
-    setCurrentImageIndex3((prevIndex) => (prevIndex! + galleryImages3.length - 1) % galleryImages3.length);
-  };
-
-  const goToImage3 = (index: number) => {
-    setCurrentImageIndex3(index);
-  };
-
-  // Fourth gallery functions
-  const openLightbox4 = (index: number) => {
-    setCurrentImageIndex4(index);
-  };
-
-  const closeLightbox4 = () => {
-    setCurrentImageIndex4(null);
-  };
-
-  const goToNext4 = () => {
-    if (currentImageIndex4 === null) return;
-    setCurrentImageIndex4((prevIndex) => (prevIndex! + 1) % galleryImages4.length);
-  };
-
-  const goToPrevious4 = () => {
-    if (currentImageIndex4 === null) return;
-    setCurrentImageIndex4((prevIndex) => (prevIndex! + galleryImages4.length - 1) % galleryImages4.length);
-  };
-
-  const goToImage4 = (index: number) => {
-    setCurrentImageIndex4(index);
-  };
-
-  // Fifth gallery functions
-  const openLightbox5 = (index: number) => {
-    setCurrentImageIndex5(index);
-  };
-
-  const closeLightbox5 = () => {
-    setCurrentImageIndex5(null);
-  };
-
-  const goToNext5 = () => {
-    if (currentImageIndex5 === null) return;
-    setCurrentImageIndex5((prevIndex) => (prevIndex! + 1) % galleryImages5.length);
-  };
-
-  const goToPrevious5 = () => {
-    if (currentImageIndex5 === null) return;
-    setCurrentImageIndex5((prevIndex) => (prevIndex! + galleryImages5.length - 1) % galleryImages5.length);
-  };
-
-  const goToImage5 = (index: number) => {
-    setCurrentImageIndex5(index);
-  };
-
-  const isLightboxOpen1 = currentImageIndex1 !== null;
-  const isLightboxOpen2 = currentImageIndex2 !== null;
-  const isLightboxOpen3 = currentImageIndex3 !== null;
-  const isLightboxOpen4 = currentImageIndex4 !== null;
-  const isLightboxOpen5 = currentImageIndex5 !== null;
 
   return (
     <>
-      <section id="album" className="py-20 md:py-28 bg-white">
+      <section id="album" className="py-12 md:py-20 bg-white">
         <div className="container mx-auto px-6">
-          <div className="text-center mb-12 md:mb-16">
-            {/* <h2 className="font-serif text-4xl md:text-5xl text-slate-800">Kỷ niệm của chúng mình</h2> */}
+          <div className="text-center mb-8 md:mb-12">
             <h2 className="font-vietnamese-script text-2xl md:text-5xl text-slate-700 mb-4">
               Kỷ niệm của chúng mình
             </h2>
@@ -367,187 +321,130 @@ const PhotoAlbum: React.FC = () => {
             </p>
             <div className="w-24 h-1 bg-rose-300 mx-auto mt-4"></div>
           </div>
+        </div>
 
-          {/* First Gallery */}
-          <div id="album-1" className="mb-16">
-            <h3 className="font-vietnamese-script text-xl md:text-3xl text-slate-600 mb-6 text-center">
-              Album 1: Bộ ảnh cưới tại Nhật Bản - nơi tình yêu bắt đầu
-            </h3>
-            <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-4 md:gap-6 space-y-4 md:space-y-6">
-              {galleryImages1.map((image, index) => (
-                <div
-                  key={image.id}
-                  className="break-inside-avoid group overflow-hidden rounded-xl shadow-md cursor-pointer"
-                  onClick={() => openLightbox1(index)}
-                >
-                  <img
-                    src={image.url}
-                    alt={image.alt}
-                    loading="lazy"
-                    className="w-full h-auto object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Second Gallery */}
-          <div id="album-2">
-            <h3 className="font-vietnamese-script text-xl md:text-3xl text-slate-600 mb-6 text-center">
-              Album 2: Bộ ảnh cưới tại Việt Nam
-            </h3>
-            <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-4 md:gap-6 space-y-4 md:space-y-6">
-              {galleryImages2.map((image, index) => (
-                <div
-                  key={image.id}
-                  className="break-inside-avoid group overflow-hidden rounded-xl shadow-md cursor-pointer"
-                  onClick={() => openLightbox2(index)}
-                >
-                  <img
-                    src={image.url}
-                    alt={image.alt}
-                    loading="lazy"
-                    className="w-full h-auto object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Third Gallery */}
-          <div id="album-3" className="mt-16">
-            <h3 className="font-vietnamese-script text-xl md:text-3xl text-slate-600 mb-6 text-center">
-              Album 3: Những chuyến đi bên nhau
-            </h3>
-            <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-4 md:gap-6 space-y-4 md:space-y-6">
-              {galleryImages3.map((image, index) => (
-                <div
-                  key={image.id}
-                  className="break-inside-avoid group overflow-hidden rounded-xl shadow-md cursor-pointer"
-                  onClick={() => openLightbox3(index)}
-                >
-                  <img
-                    src={image.url}
-                    alt={image.alt}
-                    loading="lazy"
-                    className="w-full h-auto object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Fourth Gallery */}
-          <div id="album-4" className="mt-16">
-            <h3 className="font-vietnamese-script text-xl md:text-3xl text-slate-600 mb-6 text-center">
-              Album 4: Ngày trọng đại tại Yên Bái
-            </h3>
-            <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-4 md:gap-6 space-y-4 md:space-y-6">
-              {galleryImages4.map((image, index) => (
-                <div
-                  key={image.id}
-                  className="break-inside-avoid group overflow-hidden rounded-xl shadow-md cursor-pointer"
-                  onClick={() => openLightbox4(index)}
-                >
-                  <img
-                    src={image.url}
-                    alt={image.alt}
-                    loading="lazy"
-                    className="w-full h-auto object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Fifth Gallery */}
-          <div id="album-5" className="mt-16">
-            <h3 className="font-vietnamese-script text-xl md:text-3xl text-slate-600 mb-6 text-center">
-              Album 5: Ngày trọng đại tại Hà Nội
-            </h3>
-            <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-4 md:gap-6 space-y-4 md:space-y-6">
-              {galleryImages5.map((image, index) => (
-                <div
-                  key={image.id}
-                  className="break-inside-avoid group overflow-hidden rounded-xl shadow-md cursor-pointer"
-                  onClick={() => openLightbox5(index)}
-                >
-                  <img
-                    src={image.url}
-                    alt={image.alt}
-                    loading="lazy"
-                    className="w-full h-auto object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
-                  />
-                </div>
-              ))}
+        {/* Sticky Filter Tabs Bar */}
+        <div
+          ref={albumTopRef}
+          className="sticky top-[60px] md:top-[64px] z-30 bg-white/95 backdrop-blur-md border-y border-rose-100 shadow-sm mb-10 md:mb-14"
+        >
+          <div className="container mx-auto px-4 md:px-6">
+            <div
+              role="tablist"
+              aria-label="Lọc album ảnh cưới"
+              className="album-tabs-scroller flex flex-nowrap items-center md:justify-center gap-1 sm:gap-2 overflow-x-auto py-3"
+            >
+              {tabItems.map((tab, idx) => {
+                const isSelected = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    ref={(el) => {
+                      tabRefs.current[tab.id] = el;
+                    }}
+                    type="button"
+                    role="tab"
+                    id={`tab-${tab.id}`}
+                    aria-selected={isSelected}
+                    tabIndex={isSelected ? 0 : -1}
+                    onClick={() => handleTabSelect(tab.id)}
+                    onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                    className={`album-tab relative flex-none inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm md:text-base font-medium transition-colors whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-500 focus-visible:outline-offset-2 ${
+                      isSelected
+                        ? 'bg-rose-500 text-white shadow-sm'
+                        : 'bg-rose-50 text-slate-600 hover:bg-rose-100 hover:text-rose-700'
+                    }`}
+                  >
+                    <span>{tab.label}</span>
+                    <span
+                      className={`text-xs px-2 py-0.5 rounded-full tabular-nums ${
+                        isSelected
+                          ? 'bg-white/25 text-white'
+                          : 'bg-white text-rose-500'
+                      }`}
+                    >
+                      {tab.count}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
-      </section >
 
-      {isLightboxOpen1 && (
+        {/* Filtered Album Content */}
+        <div
+          role="tabpanel"
+          aria-labelledby={`tab-${activeTab}`}
+          className="container mx-auto px-6"
+        >
+          {visibleAlbums.map((album, albumIdx) => (
+            <div
+              key={album.id}
+              id={album.id}
+              className={albumIdx > 0 ? 'mt-16' : ''}
+            >
+              <div className="text-center mb-6">
+                <h3 className="font-vietnamese-script text-xl md:text-3xl text-slate-600">
+                  {album.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                  {album.images.length} khoảnh khắc · Nhấn vào ảnh để xem phóng to & tải ảnh gốc
+                </p>
+              </div>
+              <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-4 md:gap-6 space-y-4 md:space-y-6">
+                {album.images.map((image, index) => (
+                  <button
+                    key={`${album.id}-${image.id}`}
+                    type="button"
+                    onClick={() => openLightbox(album.id, index)}
+                    className="block w-full text-left break-inside-avoid group relative overflow-hidden rounded-xl shadow-md cursor-pointer bg-rose-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-500 focus-visible:outline-offset-2"
+                    aria-label={`Xem phóng to ${image.alt}`}
+                  >
+                    <img
+                      src={image.thumbUrl}
+                      alt={image.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-auto object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+                    />
+                    <span className="pointer-events-none absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-end justify-end p-3">
+                      <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/50 backdrop-blur-sm text-white p-2 rounded-full">
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          className="h-4 w-4"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          aria-hidden="true"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"
+                          />
+                        </svg>
+                      </span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {lightboxState && activeLightboxAlbum && (
         <Lightbox
-          images={galleryImages1}
-          currentIndex={currentImageIndex1}
-          onClose={closeLightbox1}
-          onNext={goToNext1}
-          onPrev={goToPrevious1}
-          onSelect={goToImage1}
+          images={activeLightboxAlbum.images}
+          currentIndex={lightboxState.index}
+          onClose={closeLightbox}
+          onNext={goToNext}
+          onPrev={goToPrevious}
+          onSelect={goToImage}
         />
-      )
-      }
-
-      {
-        isLightboxOpen2 && (
-          <Lightbox
-            images={galleryImages2}
-            currentIndex={currentImageIndex2}
-            onClose={closeLightbox2}
-            onNext={goToNext2}
-            onPrev={goToPrevious2}
-            onSelect={goToImage2}
-          />
-        )
-      }
-
-      {
-        isLightboxOpen3 && (
-          <Lightbox
-            images={galleryImages3}
-            currentIndex={currentImageIndex3}
-            onClose={closeLightbox3}
-            onNext={goToNext3}
-            onPrev={goToPrevious3}
-            onSelect={goToImage3}
-          />
-        )
-      }
-
-      {
-        isLightboxOpen4 && (
-          <Lightbox
-            images={galleryImages4}
-            currentIndex={currentImageIndex4}
-            onClose={closeLightbox4}
-            onNext={goToNext4}
-            onPrev={goToPrevious4}
-            onSelect={goToImage4}
-          />
-        )
-      }
-
-      {
-        isLightboxOpen5 && (
-          <Lightbox
-            images={galleryImages5}
-            currentIndex={currentImageIndex5}
-            onClose={closeLightbox5}
-            onNext={goToNext5}
-            onPrev={goToPrevious5}
-            onSelect={goToImage5}
-          />
-        )
-      }
+      )}
     </>
   );
 };

@@ -9,17 +9,17 @@ import RSVP from './RSVP';
 import Guestbook from './Guestbook';
 import WishNotifications from './WishNotifications';
 import SakuraFalling from './SakuraFalling';
+import WeddingVideos from './WeddingVideos';
+import { toThumbUrl } from '../src/utils/imagePaths';
 
-const base = import.meta.env.BASE_URL;
-
-// Preview images for the album section
+// Preview images for the album section (lightweight WebP thumbnails)
 const previewImages = [
-    { url: `${base}images/album_1/HAN02617.jpg`, alt: "Preview 1" },
-    { url: `${base}images/album_2/DMI_3574.jpg`, alt: "Preview 2" },
-    { url: `${base}images/album_1/HAN02963.jpg`, alt: "Preview 3" },
-    { url: `${base}images/album_2/DMI_4575.jpg`, alt: "Preview 4" },
-    { url: `${base}images/album_1/HAN02790.jpg`, alt: "Preview 5" },
-    { url: `${base}images/album_2/DMI_5757.jpg`, alt: "Preview 6" },
+    { url: toThumbUrl('album_1/HAN02617.jpg'), alt: "Preview 1" },
+    { url: toThumbUrl('album_2/DMI_3574.jpg'), alt: "Preview 2" },
+    { url: toThumbUrl('album_1/HAN02963.jpg'), alt: "Preview 3" },
+    { url: toThumbUrl('album_2/DMI_4575.jpg'), alt: "Preview 4" },
+    { url: toThumbUrl('album_1/HAN02790.jpg'), alt: "Preview 5" },
+    { url: toThumbUrl('album_2/DMI_5757.jpg'), alt: "Preview 6" },
 ];
 
 const HomePage: React.FC = () => {
@@ -94,6 +94,7 @@ const HomePage: React.FC = () => {
                 </div>
             </section>
 
+            <WeddingVideos />
             <Countdown />
             <WeddingEvents />
             <RSVP />

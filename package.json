@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tailwindcss -i ./src/input.css -o ./src/output.css && vite build && cp dist/index.html dist/404.html",
     "preview": "vite preview",
-    "build:css": "tailwindcss -i ./src/input.css -o ./src/output.css --watch"
+    "build:css": "tailwindcss -i ./src/input.css -o ./src/output.css --watch",
+    "optimize:images": "python3 scripts/optimize-images.py"
   },
   "dependencies": {
     "firebase": "^12.6.0",

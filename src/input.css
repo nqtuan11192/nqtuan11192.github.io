@@ -137,3 +137,30 @@
         scroll-behavior: smooth;
     }
 }
+
+/* Album sticky filter tabs: single scrollable row without visible scrollbar */
+.album-tabs-scroller {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+}
+
+.album-tabs-scroller::-webkit-scrollbar {
+    display: none;
+}
+
+.album-tab {
+    scroll-snap-align: start;
+}
+
+.album-tab[aria-selected="true"]::after {
+    content: "";
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    bottom: -6px;
+    border-bottom: 3px solid #f43f5e;
+    border-radius: 9999px;
+}
+
