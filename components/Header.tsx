@@ -1,14 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
-const navLinks = [
+const navLinks: { href: string; label: string; isNew?: boolean }[] = [
   // { href: '#hero', label: 'Home' },
   { href: '/#couple', label: 'Cặp đôi' },
   { href: '/#story', label: 'Câu chuyện tình yêu' },
   // Album and Event links removed - now using dropdowns
-  { href: '/#videos', label: 'Video' },
+  { href: '/#videos', label: 'Video', isNew: true },
   { href: '/#rsvp', label: 'Xác nhận tham dự' },
-  { href: '/#guestbook', label: 'Sổ lưu bút' },
+  { href: '/#guestbook', label: 'Sổ lưu bút', isNew: true },
 ];
 
 const albumLinks = [
@@ -112,12 +112,15 @@ const Header: React.FC = () => {
             <Link
               to="/#album"
               onClick={handleLinkClick}
-              className="text-white/90 hover:text-white transition-colors duration-300 font-medium text-lg flex items-center gap-1"
+              className="relative inline-flex items-center gap-1 text-white/90 hover:text-white transition-colors duration-300 font-medium text-lg whitespace-nowrap"
             >
-              Album ảnh
+              <span>Album ảnh</span>
               <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>
+              <span className="absolute -top-2.5 -right-4 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none tracking-wide rounded-full bg-amber-300 text-rose-800 shadow-sm pointer-events-none select-none">
+                New
+              </span>
             </Link>
             {isAlbumDropdownOpen && (
               <div className="absolute top-full left-0 mt-2 bg-rose-100 rounded-lg shadow-xl py-2 min-w-[200px] before:content-[''] before:absolute before:bottom-full before:left-0 before:right-0 before:h-2">
@@ -174,9 +177,14 @@ const Header: React.FC = () => {
               key={link.href}
               to={link.href}
               onClick={handleLinkClick}
-              className="text-white/90 hover:text-white transition-colors duration-300 font-medium text-lg"
+              className="relative inline-flex items-center text-white/90 hover:text-white transition-colors duration-300 font-medium text-lg whitespace-nowrap"
             >
-              {link.label}
+              <span>{link.label}</span>
+              {link.isNew && (
+                <span className="absolute -top-2.5 -right-5 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none tracking-wide rounded-full bg-amber-300 text-rose-800 shadow-sm pointer-events-none select-none">
+                  New
+                </span>
+              )}
             </Link>
           ))}
 
@@ -222,7 +230,12 @@ const Header: React.FC = () => {
                     onClick={() => setIsAlbumDropdownOpen(!isAlbumDropdownOpen)}
                     className="text-white/90 hover:text-white hover:bg-rose-600/50 transition-colors duration-300 font-medium text-base flex items-center gap-1 justify-between w-full py-2 px-3 rounded"
                   >
-                    <span>Album ảnh</span>
+                    <span className="relative inline-block pr-1">
+                      Album ảnh
+                      <span className="absolute -top-1.5 -right-7 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none tracking-wide rounded-full bg-amber-300 text-rose-800 shadow-sm pointer-events-none select-none">
+                        New
+                      </span>
+                    </span>
                     <svg xmlns="http://www.w3.org/2000/svg" className={`h-4 w-4 transition-transform ${isAlbumDropdownOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                     </svg>
@@ -279,7 +292,14 @@ const Header: React.FC = () => {
                     onClick={handleLinkClick}
                     className="text-white/90 hover:text-white hover:bg-rose-600/50 transition-colors duration-300 font-medium text-base py-2 px-3 rounded"
                   >
-                    {link.label}
+                    <span className="relative inline-block pr-1">
+                      {link.label}
+                      {link.isNew && (
+                        <span className="absolute -top-1.5 -right-7 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none tracking-wide rounded-full bg-amber-300 text-rose-800 shadow-sm pointer-events-none select-none">
+                          New
+                        </span>
+                      )}
+                    </span>
                   </Link>
                 ))}
 
