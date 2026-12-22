@@ -79,7 +79,10 @@ const Countforward: React.FC = () => {
       />
 
       <div className="container mx-auto px-4 sm:px-6 max-w-5xl relative z-10">
-        {/* Framed Wedding Keepsake Card */}
+        {/* Horizontal Family Milestones Timeline (above clock) */}
+        <MilestonesTimeline />
+
+        {/* Framed Wedding Keepsake Card (below milestones) */}
         <div className="relative bg-white/85 backdrop-blur-md rounded-3xl border border-rose-200/90 shadow-xl px-5 py-10 sm:px-10 sm:py-14 text-center overflow-hidden max-w-4xl mx-auto">
           {/* 4 Delicate Ornamental Corners */}
           <CornerOrnament className="absolute top-3 left-3" />
@@ -177,9 +180,6 @@ const Countforward: React.FC = () => {
             <span className="w-10 sm:w-16 h-px bg-rose-200" />
           </div>
         </div>
-
-        {/* Horizontal Family Milestones Timeline */}
-        <MilestonesTimeline />
       </div>
     </section>
   );

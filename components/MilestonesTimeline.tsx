@@ -43,7 +43,7 @@ const MilestonesTimeline: React.FC = () => {
   };
 
   return (
-    <div className="mt-14 sm:mt-16">
+    <div id="family-milestones" className="mb-14 sm:mb-16 scroll-mt-24">
       {/* Sub-header + Scroll Controls */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 px-2">
         <div className="text-center sm:text-left">

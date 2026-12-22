@@ -6,6 +6,7 @@ const navLinks: { href: string; label: string; isNew?: boolean }[] = [
   { href: '/#story', label: 'Câu chuyện tình yêu' },
   { href: '/#videos', label: 'Video', isNew: true },
   { href: '/#guestbook', label: 'Sổ lưu bút', isNew: true },
+  { href: '/#family-milestones', label: 'Gia đình nhỏ', isNew: true },
 ];
 
 const albumLinks = [
@@ -82,7 +83,7 @@ const Header: React.FC = () => {
         </div>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex space-x-7 lg:space-x-8 items-center">
+        <nav className="hidden md:flex space-x-5 lg:space-x-7 items-center">
           {/* Cặp đôi & Câu chuyện tình yêu */}
           {navLinks.slice(0, 2).map((link) => (
             <Link
