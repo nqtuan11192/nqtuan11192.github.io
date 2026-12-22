@@ -215,8 +215,8 @@ const GuestbookPage: React.FC = () => {
             <h1 className="font-vietnamese-script text-3xl md:text-5xl text-slate-700 mb-3">
               Sổ Lưu Bút
             </h1>
-            <p className="text-slate-600 text-sm sm:text-base max-w-xl mx-auto">
-              Nơi lưu giữ trọn vẹn những lời chúc phúc và kỷ niệm yêu thương từ gia đình, bạn bè gửi tới Vân Anh &amp; Quốc Tuấn.
+            <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+              Vân Anh &amp; Quốc Tuấn xin gửi lời cảm ơn chân thành nhất đến gia đình, người thân và bạn bè đã đến chung vui và trao gửi những lời chúc phúc tốt đẹp trong ngày trọng đại của chúng mình. Mỗi dòng lời chúc nơi đây sẽ luôn là kỷ niệm quý giá mà tụi mình trân trọng và giữ mãi trong tim. 💕
             </p>
 
             {/* Quick Stats Pills */}
