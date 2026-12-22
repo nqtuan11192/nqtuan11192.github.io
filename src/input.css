@@ -120,3 +120,25 @@
     font-display: swap;
     src: url('./assets/fonts/Pacifico-Regular-400.ttf') format('truetype');
 }
+
+/* Hero Slider native scroll-snap track */
+.hero-slider-track {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    touch-action: manipulation;
+}
+
+.hero-slider-track::-webkit-scrollbar {
+    display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero-slider-track {
+        scroll-behavior: smooth;
+    }
+}
