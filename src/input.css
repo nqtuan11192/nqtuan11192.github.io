@@ -164,3 +164,14 @@
     border-radius: 9999px;
 }
 
+/* Horizontal Milestones Timeline scroller */
+.milestones-scroller {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    overscroll-behavior-x: contain;
+}
+
+.milestones-scroller::-webkit-scrollbar {
+    display: none;
+}
+
