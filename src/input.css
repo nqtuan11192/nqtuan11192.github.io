@@ -175,3 +175,69 @@
     display: none;
 }
 
+/* Fullscreen Album Slideshow gentle Ken Burns motion & equalizer bars */
+@keyframes slideshow-ken-burns {
+    0% {
+        transform: scale(1) translate3d(0, 0, 0);
+    }
+    100% {
+        transform: scale(1.06) translate3d(0, -1%, 0);
+    }
+}
+
+@keyframes slideshow-fade-in {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes eq-bar {
+    0%, 100% {
+        transform: scaleY(0.35);
+    }
+    50% {
+        transform: scaleY(1);
+    }
+}
+
+.slideshow-slide-enter {
+    animation: slideshow-fade-in 0.8s ease-out forwards;
+}
+
+.slideshow-ken-burns {
+    animation: slideshow-ken-burns 9s ease-out forwards;
+    will-change: transform;
+}
+
+.slideshow-ken-burns-paused {
+    animation-play-state: paused;
+}
+
+.eq-bar-1 {
+    animation: eq-bar 0.8s ease-in-out infinite;
+    transform-origin: bottom;
+}
+
+.eq-bar-2 {
+    animation: eq-bar 0.6s ease-in-out 0.15s infinite;
+    transform-origin: bottom;
+}
+
+.eq-bar-3 {
+    animation: eq-bar 0.9s ease-in-out 0.3s infinite;
+    transform-origin: bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slideshow-ken-burns,
+    .slideshow-slide-enter,
+    .eq-bar-1,
+    .eq-bar-2,
+    .eq-bar-3 {
+        animation: none !important;
+    }
+}
+

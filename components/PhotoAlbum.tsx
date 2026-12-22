@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import Lightbox from './Lightbox';
+import AlbumSlideshow, { SlideshowSlide } from './AlbumSlideshow';
 import { AlbumPhoto, createAlbumPhoto } from '../src/utils/imagePaths';
 
 interface AlbumCollection {
@@ -216,6 +217,14 @@ const albums: AlbumCollection[] = [
 
 const TOTAL_IMAGES = albums.reduce((sum, album) => sum + album.images.length, 0);
 
+const ALL_SLIDESHOW_SLIDES: SlideshowSlide[] = albums.flatMap((album) =>
+  album.images.map((img) => ({
+    ...img,
+    albumLabel: album.shortLabel,
+    albumTitle: album.title,
+  }))
+);
+
 const PhotoAlbum: React.FC = () => {
   const location = useLocation();
   const [activeTab, setActiveTab] = useState<string>('all');
@@ -223,6 +232,7 @@ const PhotoAlbum: React.FC = () => {
     albumId: string;
     index: number;
   } | null>(null);
+  const [slideshowStartIndex, setSlideshowStartIndex] = useState<number | null>(null);
 
   const albumTopRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -282,6 +292,40 @@ const PhotoAlbum: React.FC = () => {
     setLightboxState({ albumId, index });
   };
 
+  const openSlideshow = () => {
+    // Start at the beginning of the active album tab (or photo #1 when viewing "Tất cả")
+    // while seamlessly playing through ALL photos across every album
+    let startIdx = 0;
+    if (activeTab !== 'all') {
+      let offset = 0;
+      for (const album of albums) {
+        if (album.id === activeTab) {
+          startIdx = offset;
+          break;
+        }
+        offset += album.images.length;
+      }
+    }
+
+    // Request native fullscreen synchronously inside the user tap gesture (iPad/Desktop/Android)
+    const root = document.documentElement as HTMLElement & {
+      webkitRequestFullscreen?: () => Promise<void> | void;
+    };
+    try {
+      if (typeof root.requestFullscreen === 'function') {
+        root.requestFullscreen().catch(() => {});
+      } else if (typeof root.webkitRequestFullscreen === 'function') {
+        root.webkitRequestFullscreen();
+      }
+    } catch {
+      // AlbumSlideshow renders fixed inset-0 h-[100dvh] as seamless fallback
+    }
+
+    setSlideshowStartIndex(startIdx);
+  };
+
+  const closeSlideshow = () => setSlideshowStartIndex(null);
+
   const closeLightbox = () => setLightboxState(null);
 
   const goToNext = () => {
@@ -310,7 +354,7 @@ const PhotoAlbum: React.FC = () => {
   return (
     <>
       <section id="album" className="py-12 md:py-20 bg-white">
-        <div className="container mx-auto px-6">
+        <div className="container mx-auto px-4 sm:px-6">
           <div className="text-center mb-8 md:mb-12">
             <h2 className="font-vietnamese-script text-2xl md:text-5xl text-slate-700 mb-4">
               Kỷ niệm của chúng mình
@@ -320,6 +364,31 @@ const PhotoAlbum: React.FC = () => {
               Mỗi tấm hình là một phần câu chuyện trong hành trình đến bên nhau.
             </p>
             <div className="w-24 h-1 bg-rose-300 mx-auto mt-4"></div>
+
+            {/* Independent Fullscreen Slideshow CTA */}
+            <div className="mt-6 flex justify-center">
+              <button
+                type="button"
+                onClick={openSlideshow}
+                className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-semibold text-sm sm:text-base shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-500 focus-visible:outline-offset-2"
+              >
+                <span className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="h-4 w-4 ml-0.5"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </span>
+                <span>Xem Slideshow toàn màn hình</span>
+                <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/20 text-xs font-medium">
+                  ♫ Kèm nhạc nền
+                </span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -328,11 +397,11 @@ const PhotoAlbum: React.FC = () => {
           ref={albumTopRef}
           className="sticky top-[64px] lg:top-[60px] xl:top-[64px] z-30 bg-white/95 backdrop-blur-md border-y border-rose-100 shadow-sm mb-8 md:mb-14"
         >
-          <div className="container mx-auto px-4 md:px-6">
+          <div className="container mx-auto px-4 md:px-6 flex items-center justify-between gap-2">
             <div
               role="tablist"
               aria-label="Lọc album ảnh cưới"
-              className="album-tabs-scroller flex flex-nowrap items-center md:justify-center gap-1 sm:gap-2 overflow-x-auto py-3"
+              className="album-tabs-scroller flex-1 flex flex-nowrap items-center md:justify-center gap-1 sm:gap-2 overflow-x-auto py-3"
             >
               {tabItems.map((tab, idx) => {
                 const isSelected = activeTab === tab.id;
@@ -369,6 +438,26 @@ const PhotoAlbum: React.FC = () => {
                 );
               })}
             </div>
+
+            {/* Compact Slideshow trigger always reachable while scrolling */}
+            <button
+              type="button"
+              onClick={openSlideshow}
+              aria-label="Xem Slideshow toàn màn hình"
+              title="Xem Slideshow toàn màn hình kèm nhạc nền"
+              className="flex-none inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors whitespace-nowrap"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-3.5 w-3.5 sm:h-4 sm:w-4"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <span className="hidden sm:inline">Slideshow</span>
+            </button>
           </div>
         </div>
 
@@ -443,6 +532,14 @@ const PhotoAlbum: React.FC = () => {
           onNext={goToNext}
           onPrev={goToPrevious}
           onSelect={goToImage}
+        />
+      )}
+
+      {slideshowStartIndex !== null && (
+        <AlbumSlideshow
+          slides={ALL_SLIDESHOW_SLIDES}
+          initialIndex={slideshowStartIndex}
+          onClose={closeSlideshow}
         />
       )}
     </>
