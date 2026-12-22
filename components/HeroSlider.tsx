@@ -67,6 +67,7 @@ const slides = [
   { url: `${base}images/album_5/MRI07308.jpg`, alt: 'MRI07308' },
   { url: `${base}images/album_5/MRI07548.jpg`, alt: 'MRI07548' },
   { url: `${base}images/album_5/MRI07776.jpg`, alt: 'MRI07776' },
+  { url: `${base}images/album_5/A1_05474.jpg`, alt: 'A1_05474' },
 ];
 
 const MAX_VISIBLE_DOTS = 7;
