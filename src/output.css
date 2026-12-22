@@ -937,10 +937,6 @@ video {
   margin-bottom: 2rem;
 }
 
-.mb-9 {
-  margin-bottom: 2.25rem;
-}
-
 .ml-1 {
   margin-left: 0.25rem;
 }
@@ -1422,10 +1418,6 @@ video {
 
 .max-w-sm {
   max-width: 24rem;
-}
-
-.max-w-xl {
-  max-width: 36rem;
 }
 
 .flex-1 {
@@ -3728,8 +3720,8 @@ video {
     left: 7.5rem;
   }
 
-  .sm\:mb-11 {
-    margin-bottom: 2.75rem;
+  .sm\:mb-10 {
+    margin-bottom: 2.5rem;
   }
 
   .sm\:mt-11 {

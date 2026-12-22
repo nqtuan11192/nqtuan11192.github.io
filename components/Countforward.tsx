@@ -102,12 +102,9 @@ const Countforward: React.FC = () => {
             <span className="w-12 sm:w-20 h-px bg-gradient-to-l from-transparent to-rose-300" />
           </div>
 
-          <h2 className="font-vietnamese-script text-2xl sm:text-4xl md:text-5xl text-slate-700 mb-3">
+          <h2 className="font-vietnamese-script text-2xl sm:text-4xl md:text-5xl text-slate-700 mb-8 sm:mb-10">
             Đếm ngày hạnh phúc bên nhau
           </h2>
-          <p className="text-slate-500 text-sm sm:text-base max-w-xl mx-auto mb-9 sm:mb-11">
-            Mỗi ngày trôi qua là thêm một kỷ niệm ngọt ngào trong hành trình về chung một nhà của chúng mình.
-          </p>
 
           {/* Decorative Flip-Clock Style Counter */}
           <div
