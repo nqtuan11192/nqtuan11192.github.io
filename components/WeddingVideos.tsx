@@ -1,14 +1,9 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { weddingVideos, WeddingVideoItem } from '../src/data/videos';
 
-const DRIVE_MIN_PLAYER_WIDTH = 640;
-const DRIVE_MIN_PLAYER_HEIGHT = 360;
-
 const VideoCard: React.FC<{ video: WeddingVideoItem }> = ({ video }) => {
   const [isLoaded, setIsLoaded] = useState(false);
-  const [frameWidth, setFrameWidth] = useState(0);
-  const frameRef = useRef<HTMLDivElement>(null);
 
   const hasLocalVideo = Boolean(video.src);
   const hasYoutube = Boolean(video.youtubeId);
@@ -16,35 +11,15 @@ const VideoCard: React.FC<{ video: WeddingVideoItem }> = ({ video }) => {
   const hasEmbed = hasYoutube || hasGoogleDrive;
 
   const embedUrl = hasYoutube
-    ? `https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0`
+    ? `https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0&playsinline=1`
     : hasGoogleDrive
       ? `https://drive.google.com/file/d/${video.googleDriveId}/preview`
       : '';
 
-  // Track container width so narrow mobile screens scale Google Drive's 640x360 player cleanly
-  // without cropping the video or hiding bottom player controls
-  useEffect(() => {
-    const el = frameRef.current;
-    if (!el || !hasGoogleDrive) return;
-
-    const updateWidth = () => {
-      setFrameWidth(el.clientWidth);
-    };
-    updateWidth();
-
-    const observer = new ResizeObserver(updateWidth);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [hasGoogleDrive]);
-
-  const shouldScaleDrive =
-    hasGoogleDrive && frameWidth > 0 && frameWidth < DRIVE_MIN_PLAYER_WIDTH;
-  const driveScale = shouldScaleDrive ? frameWidth / DRIVE_MIN_PLAYER_WIDTH : 1;
-
   return (
-    <article className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden border border-rose-100 p-3 sm:p-6">
+    <article className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden border border-rose-100 p-4 sm:p-6">
       {/* Header above video */}
-      <div className="mb-3 sm:mb-4 px-1 sm:px-0">
+      <div className="mb-3 sm:mb-4">
         <p className="text-xs sm:text-sm font-semibold text-rose-600">
           {video.date}
         </p>
@@ -53,11 +28,8 @@ const VideoCard: React.FC<{ video: WeddingVideoItem }> = ({ video }) => {
         </h3>
       </div>
 
-      {/* Wide Centered 16:9 Inline Video Frame */}
-      <div
-        ref={frameRef}
-        className="relative aspect-video w-full bg-black rounded-xl overflow-hidden shadow-md"
-      >
+      {/* Responsive 16:9 YouTube / Video Frame */}
+      <div className="relative aspect-video w-full bg-black rounded-xl overflow-hidden shadow-md">
         {hasLocalVideo ? (
           <video
             src={video.src}
@@ -73,55 +45,14 @@ const VideoCard: React.FC<{ video: WeddingVideoItem }> = ({ video }) => {
           </video>
         ) : hasEmbed ? (
           isLoaded ? (
-            shouldScaleDrive ? (
-              <div
-                style={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  width: `${DRIVE_MIN_PLAYER_WIDTH}px`,
-                  height: `${DRIVE_MIN_PLAYER_HEIGHT}px`,
-                  transform: `scale(${driveScale})`,
-                  transformOrigin: 'top left',
-                }}
-              >
-                <iframe
-                  src={embedUrl}
-                  title={video.title}
-                  width={DRIVE_MIN_PLAYER_WIDTH}
-                  height={DRIVE_MIN_PLAYER_HEIGHT}
-                  style={{
-                    width: `${DRIVE_MIN_PLAYER_WIDTH}px`,
-                    height: `${DRIVE_MIN_PLAYER_HEIGHT}px`,
-                    border: 0,
-                  }}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                  allowFullScreen
-                />
-                {/* Mask Google Drive's built-in top-right pop-out button */}
-                <div
-                  aria-hidden="true"
-                  className="absolute top-0 right-0 w-16 h-16 bg-black z-10"
-                />
-              </div>
-            ) : (
-              <>
-                <iframe
-                  src={embedUrl}
-                  title={video.title}
-                  className="absolute inset-0 w-full h-full border-0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                  allowFullScreen
-                />
-                {/* Mask Google Drive's built-in top-right pop-out button */}
-                {hasGoogleDrive && (
-                  <div
-                    aria-hidden="true"
-                    className="absolute top-0 right-0 w-16 h-16 bg-black z-10"
-                  />
-                )}
-              </>
-            )
+            <iframe
+              src={embedUrl}
+              title={video.title}
+              className="absolute inset-0 w-full h-full border-0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
           ) : (
             <button
               type="button"
@@ -167,7 +98,7 @@ const VideoCard: React.FC<{ video: WeddingVideoItem }> = ({ video }) => {
 
       {/* Album Link */}
       {video.albumHref && (
-        <div className="mt-3 sm:mt-4 px-1 sm:px-0 flex justify-end">
+        <div className="mt-3 sm:mt-4 flex justify-end">
           <Link
             to={video.albumHref}
             className="inline-flex items-center gap-1.5 text-sm font-medium text-rose-600 hover:text-rose-700 transition-colors"
@@ -198,8 +129,8 @@ const VideoCard: React.FC<{ video: WeddingVideoItem }> = ({ video }) => {
 const WeddingVideos: React.FC = () => {
   return (
     <section id="videos" className="py-16 md:py-28 bg-rose-50/70">
-      <div className="container mx-auto px-3 sm:px-6">
-        <div className="text-center mb-10 md:mb-16 px-3 sm:px-0">
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="text-center mb-10 md:mb-16">
           <h2 className="font-vietnamese-script text-2xl md:text-5xl text-slate-700 mb-4">
             Thước phim kỷ niệm
           </h2>
