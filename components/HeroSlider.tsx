@@ -305,7 +305,7 @@ const HeroSlider: React.FC = () => {
       id="hero"
       aria-roledescription="carousel"
       aria-label="Album ảnh cưới Vân Anh và Quốc Tuấn"
-      className="relative h-screen w-full -mt-20 overflow-hidden bg-slate-900"
+      className="relative h-[100svh] sm:h-screen w-full -mt-16 lg:-mt-[68px] overflow-hidden bg-slate-900"
       onTouchStart={() => {
         isTouchingRef.current = true;
       }}

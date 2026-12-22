@@ -77,14 +77,14 @@ const ContactInfo: React.FC = () => {
                         </div>
 
                         {/* Content */}
-                        <div className="p-6 md:p-8">
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                        <div className="p-4 sm:p-6 md:p-8">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8">
                                 {/* Bride's Family */}
-                                <div className="text-center p-6 bg-white rounded-xl shadow-sm border border-rose-100">
+                                <div className="text-center p-4 sm:p-6 bg-white rounded-xl shadow-sm border border-rose-100">
                                     <h4 className="font-serif text-xl text-rose-600 mb-4 uppercase tracking-wider">Nhà Gái</h4>
-                                    <div className="space-y-2 text-slate-600">
+                                    <div className="space-y-2.5 text-slate-600">
                                         {brideFamily.map((contact, index) => (
-                                            <div key={index} className="flex justify-between items-center font-medium text-sm md:text-base">
+                                            <div key={index} className="flex flex-wrap justify-between items-center gap-1 font-medium text-sm md:text-base">
                                                 <span className="text-left">
                                                     {contact.label} {contact.name}
                                                 </span>
@@ -103,11 +103,11 @@ const ContactInfo: React.FC = () => {
                                 </div>
 
                                 {/* Groom's Family */}
-                                <div className="text-center p-6 bg-white rounded-xl shadow-sm border border-rose-100">
+                                <div className="text-center p-4 sm:p-6 bg-white rounded-xl shadow-sm border border-rose-100">
                                     <h4 className="font-serif text-xl text-rose-600 mb-4 uppercase tracking-wider">Nhà Trai</h4>
-                                    <div className="space-y-2 text-slate-600">
+                                    <div className="space-y-2.5 text-slate-600">
                                         {groomFamily.map((contact, index) => (
-                                            <div key={index} className="flex justify-between items-center font-medium text-sm md:text-base">
+                                            <div key={index} className="flex flex-wrap justify-between items-center gap-1 font-medium text-sm md:text-base">
                                                 <span className="text-left">
                                                     {contact.label} {contact.name}
                                                 </span>

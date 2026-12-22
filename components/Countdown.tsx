@@ -72,10 +72,10 @@ const Countdown: React.FC = () => {
             </span>
           )}
         </div>
-        <div className="mt-8 text-slate-600 font-verdana italic text-2xl">
+        <div className="mt-6 sm:mt-8 text-slate-600 font-verdana italic text-lg sm:text-2xl">
           Thứ tư, ngày 31 tháng 12 năm 2025
         </div>
-        <div className="text-slate-600 font-verdana italic text-lg">
+        <div className="text-slate-600 font-verdana italic text-sm sm:text-lg">
           (tức ngày 12 tháng 11 năm Ất Tỵ)
         </div>
       </div>

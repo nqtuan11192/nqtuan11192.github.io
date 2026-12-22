@@ -75,22 +75,22 @@ const Header: React.FC = () => {
           : 'bg-rose-500/15 backdrop-blur-lg shadow-lg border-b border-white/30'
       }`}
     >
-      <div className="container mx-auto px-6 py-4 flex justify-between items-center">
-        <div className="text-xl md:text-2xl font-script text-white whitespace-nowrap">
+      <div className="container mx-auto px-4 sm:px-6 py-3.5 lg:py-4 flex justify-between items-center gap-4">
+        <div className="text-xl xl:text-2xl font-script text-white whitespace-nowrap flex-shrink-0">
           <Link to="/">
             Vân Anh &#9829; Quốc Tuấn
           </Link>
         </div>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex space-x-5 lg:space-x-7 items-center">
+        {/* Desktop Navigation (1024px+) */}
+        <nav className="hidden lg:flex items-center gap-x-5 xl:gap-x-7">
           {/* Cặp đôi & Câu chuyện tình yêu */}
           {navLinks.slice(0, 2).map((link) => (
             <Link
               key={link.href}
               to={link.href}
               onClick={handleLinkClick}
-              className="text-white/90 hover:text-white transition-colors duration-300 font-medium text-lg whitespace-nowrap"
+              className="text-white/90 hover:text-white transition-colors duration-300 font-medium text-sm xl:text-base 2xl:text-lg whitespace-nowrap"
             >
               {link.label}
             </Link>
@@ -105,13 +105,13 @@ const Header: React.FC = () => {
             <Link
               to="/#album"
               onClick={handleLinkClick}
-              className="relative inline-flex items-center gap-1 text-white/90 hover:text-white transition-colors duration-300 font-medium text-lg whitespace-nowrap"
+              className="relative inline-flex items-center gap-1 text-white/90 hover:text-white transition-colors duration-300 font-medium text-sm xl:text-base 2xl:text-lg whitespace-nowrap"
             >
               <span>Album ảnh</span>
               <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>
-              <span className="absolute -top-2.5 -right-4 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none tracking-wide rounded-full bg-amber-300 text-rose-800 shadow-sm pointer-events-none select-none">
+              <span className="absolute -top-2.5 -right-3.5 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none tracking-wide rounded-full bg-amber-300 text-rose-800 shadow-sm pointer-events-none select-none">
                 New
               </span>
             </Link>
@@ -122,7 +122,7 @@ const Header: React.FC = () => {
                     key={album.href}
                     to={album.href}
                     onClick={handleLinkClick}
-                    className="block px-4 py-2 text-slate-700 hover:bg-rose-200 hover:text-rose-600 transition-colors duration-200"
+                    className="block px-4 py-2 text-slate-700 hover:bg-rose-200 hover:text-rose-600 transition-colors duration-200 text-sm"
                   >
                     {album.label}
                   </Link>
@@ -131,17 +131,17 @@ const Header: React.FC = () => {
             )}
           </div>
 
-          {/* Video & Sổ lưu bút */}
+          {/* Video, Sổ lưu bút & Gia đình nhỏ */}
           {navLinks.slice(2).map((link) => (
             <Link
               key={link.href}
               to={link.href}
               onClick={handleLinkClick}
-              className="relative inline-flex items-center text-white/90 hover:text-white transition-colors duration-300 font-medium text-lg whitespace-nowrap"
+              className="relative inline-flex items-center text-white/90 hover:text-white transition-colors duration-300 font-medium text-sm xl:text-base 2xl:text-lg whitespace-nowrap"
             >
               <span>{link.label}</span>
               {link.isNew && (
-                <span className="absolute -top-2.5 -right-5 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none tracking-wide rounded-full bg-amber-300 text-rose-800 shadow-sm pointer-events-none select-none">
+                <span className="absolute -top-2.5 -right-4 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none tracking-wide rounded-full bg-amber-300 text-rose-800 shadow-sm pointer-events-none select-none">
                   New
                 </span>
               )}
@@ -157,7 +157,7 @@ const Header: React.FC = () => {
             <Link
               to="/archived"
               onClick={handleLinkClick}
-              className="inline-flex items-center gap-1 text-white/85 hover:text-white transition-colors duration-300 font-medium text-lg whitespace-nowrap"
+              className="inline-flex items-center gap-1 text-white/85 hover:text-white transition-colors duration-300 font-medium text-sm xl:text-base 2xl:text-lg whitespace-nowrap"
             >
               <span>Archived</span>
               <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -182,11 +182,11 @@ const Header: React.FC = () => {
           </div>
         </nav>
 
-        {/* Mobile Menu Trigger & Dropdown */}
-        <div className="md:hidden relative" ref={mobileMenuRef}>
+        {/* Mobile & Tablet Menu Trigger & Dropdown (< 1024px) */}
+        <div className="lg:hidden relative" ref={mobileMenuRef}>
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="text-white focus:outline-none"
+            className="text-white p-1.5 -mr-1.5 focus:outline-none"
             aria-label={isMenuOpen ? 'Đóng menu' : 'Mở menu'}
           >
             <svg
@@ -206,7 +206,7 @@ const Header: React.FC = () => {
           </button>
 
           {isMenuOpen && (
-            <div className="absolute top-full right-0 mt-2 bg-rose-500/85 backdrop-blur-lg rounded-lg shadow-xl py-3 min-w-[280px] max-w-[320px] z-50">
+            <div className="absolute top-full right-0 mt-2 bg-rose-500/95 backdrop-blur-lg rounded-lg shadow-xl py-3 w-[min(300px,calc(100vw-2rem))] max-h-[calc(100vh-5rem)] overflow-y-auto z-50">
               <nav className="flex flex-col space-y-2 px-4">
                 {navLinks.slice(0, 2).map((link) => (
                   <Link

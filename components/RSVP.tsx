@@ -114,7 +114,7 @@ const RSVP: React.FC = () => {
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
                                 placeholder="Nhập họ tên của bạn*"
-                                className="w-full px-6 py-4 text-center text-lg border-2 border-slate-300 rounded-lg focus:border-rose-400 focus:outline-none focus:ring-2 focus:ring-rose-200 transition-all duration-300"
+                                className="w-full px-4 sm:px-6 py-3 sm:py-4 text-center text-base sm:text-lg border-2 border-slate-300 rounded-lg focus:border-rose-400 focus:outline-none focus:ring-2 focus:ring-rose-200 transition-all duration-300"
                                 disabled={isSubmitting}
                             />
                         </div>
@@ -130,7 +130,7 @@ const RSVP: React.FC = () => {
                                     setPhone(value);
                                 }}
                                 placeholder="Nhập số điện thoại*"
-                                className="w-full px-6 py-4 text-center text-lg border-2 border-slate-300 rounded-lg focus:border-rose-400 focus:outline-none focus:ring-2 focus:ring-rose-200 transition-all duration-300"
+                                className="w-full px-4 sm:px-6 py-3 sm:py-4 text-center text-base sm:text-lg border-2 border-slate-300 rounded-lg focus:border-rose-400 focus:outline-none focus:ring-2 focus:ring-rose-200 transition-all duration-300"
                                 disabled={isSubmitting}
                                 pattern="[0-9]*"
                                 inputMode="numeric"

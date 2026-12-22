@@ -132,8 +132,8 @@ const Guestbook: React.FC = () => {
   const previewEntries = entries.slice(0, PREVIEW_LIMIT);
 
   return (
-    <section id="guestbook" className="py-20 md:py-28 bg-rose-50">
-      <div className="container mx-auto px-6">
+    <section id="guestbook" className="py-16 md:py-28 bg-rose-50">
+      <div className="container mx-auto px-4 sm:px-6">
         {/* Section Header */}
         <div className="text-center mb-12 md:mb-16">
           <h2 className="font-vietnamese-script text-2xl md:text-5xl text-slate-700 mb-4">
@@ -302,7 +302,7 @@ const Guestbook: React.FC = () => {
                       </button>
 
                       {showEmojiPicker && (
-                        <div className="absolute bottom-full right-0 mb-2 bg-white rounded-xl shadow-2xl border-2 border-rose-300 w-72 overflow-hidden z-50">
+                        <div className="absolute bottom-full right-0 mb-2 bg-white rounded-xl shadow-2xl border-2 border-rose-300 w-72 max-w-[calc(100vw-3rem)] overflow-hidden z-50">
                           <div className="bg-rose-500 text-white px-3 py-2 flex items-center justify-between">
                             <button
                               type="button"
@@ -416,7 +416,7 @@ const Guestbook: React.FC = () => {
           {/* Comments Preview (Facebook-style bubbles) + View All Button */}
           <div className="order-1 lg:order-2">
             <div className="bg-white border-2 border-rose-200 rounded-2xl shadow-md overflow-hidden">
-              <div className="px-5 py-3.5 bg-rose-50/70 border-b border-rose-100 flex items-center justify-between gap-2">
+              <div className="px-4 sm:px-5 py-3.5 bg-rose-50/70 border-b border-rose-100 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-sm font-semibold text-slate-700">
                   Lời chúc mới nhất ({entries.length})
                 </span>

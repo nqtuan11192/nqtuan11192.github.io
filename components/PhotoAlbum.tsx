@@ -326,7 +326,7 @@ const PhotoAlbum: React.FC = () => {
         {/* Sticky Filter Tabs Bar */}
         <div
           ref={albumTopRef}
-          className="sticky top-[60px] md:top-[64px] z-30 bg-white/95 backdrop-blur-md border-y border-rose-100 shadow-sm mb-10 md:mb-14"
+          className="sticky top-[64px] lg:top-[60px] xl:top-[64px] z-30 bg-white/95 backdrop-blur-md border-y border-rose-100 shadow-sm mb-8 md:mb-14"
         >
           <div className="container mx-auto px-4 md:px-6">
             <div
@@ -376,13 +376,13 @@ const PhotoAlbum: React.FC = () => {
         <div
           role="tabpanel"
           aria-labelledby={`tab-${activeTab}`}
-          className="container mx-auto px-6"
+          className="container mx-auto px-4 sm:px-6"
         >
           {visibleAlbums.map((album, albumIdx) => (
             <div
               key={album.id}
               id={album.id}
-              className={albumIdx > 0 ? 'mt-16' : ''}
+              className={albumIdx > 0 ? 'mt-14 md:mt-16' : ''}
             >
               <div className="text-center mb-6">
                 <h3 className="font-vietnamese-script text-xl md:text-3xl text-slate-600">
@@ -392,7 +392,7 @@ const PhotoAlbum: React.FC = () => {
                   {album.images.length} khoảnh khắc · Nhấn vào ảnh để xem phóng to & tải ảnh gốc
                 </p>
               </div>
-              <div className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-4 md:gap-6 space-y-4 md:space-y-6">
+              <div className="columns-2 md:columns-3 lg:columns-4 gap-3 sm:gap-4 md:gap-6 space-y-3 sm:space-y-4 md:space-y-6">
                 {album.images.map((image, index) => (
                   <button
                     key={`${album.id}-${image.id}`}

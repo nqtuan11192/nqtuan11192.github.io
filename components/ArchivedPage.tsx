@@ -132,8 +132,8 @@ const ArchivedPage: React.FC = () => {
       <RSVP />
 
       {/* 3. Hộp mừng cưới */}
-      <section id="giftbox" className="py-20 md:py-24 bg-white scroll-mt-20">
-        <div className="container mx-auto px-6 max-w-4xl">
+      <section id="giftbox" className="py-16 md:py-24 bg-white scroll-mt-20">
+        <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
           <div className="text-center mb-10">
             <h2 className="font-vietnamese-script text-2xl md:text-5xl text-slate-700 mb-4">
               Hộp Mừng Cưới
@@ -148,18 +148,18 @@ const ArchivedPage: React.FC = () => {
             {bankingCards.map((info) => (
               <div
                 key={info.accountNumber}
-                className="border-4 border-rose-300 rounded-2xl p-6 bg-rose-50/80 shadow-md"
+                className="border-4 border-rose-300 rounded-2xl p-4 sm:p-6 bg-rose-50/80 shadow-md"
               >
-                <h3 className="text-xl font-bold text-center text-slate-800 mb-4">
+                <h3 className="text-lg sm:text-xl font-bold text-center text-slate-800 mb-4">
                   Mừng Cưới Đến {info.name}
                 </h3>
 
-                <div className="bg-white p-4 rounded-xl mb-4 flex items-center justify-center">
+                <div className="bg-white p-3 sm:p-4 rounded-xl mb-4 flex items-center justify-center">
                   <img
                     src={info.qrCode}
                     alt={`QR Code ${info.name}`}
                     loading="lazy"
-                    className="w-60 h-60 object-contain cursor-pointer hover:opacity-85 transition-opacity"
+                    className="w-full max-w-[240px] aspect-square object-contain cursor-pointer hover:opacity-85 transition-opacity"
                     onClick={() => setFullSizeQR(info.qrCode)}
                     title="Nhấn để phóng to mã QR"
                   />

@@ -26,7 +26,7 @@ const CornerOrnament: React.FC<{ className?: string }> = ({ className = '' }) =>
   <svg
     viewBox="0 0 64 64"
     fill="none"
-    className={`w-12 h-12 sm:w-16 sm:h-16 text-rose-300/80 pointer-events-none select-none ${className}`}
+    className={`w-10 h-10 sm:w-16 sm:h-16 text-rose-300/80 pointer-events-none select-none ${className}`}
     aria-hidden="true"
   >
     <path
@@ -105,19 +105,19 @@ const Countforward: React.FC = () => {
             <span className="w-12 sm:w-20 h-px bg-gradient-to-l from-transparent to-rose-300" />
           </div>
 
-          <h2 className="font-vietnamese-script text-2xl sm:text-4xl md:text-5xl text-slate-700 mb-8 sm:mb-10">
+          <h2 className="font-vietnamese-script text-2xl sm:text-4xl md:text-5xl text-slate-700 mb-7 sm:mb-10 leading-snug">
             Đếm ngày hạnh phúc bên nhau
           </h2>
 
           {/* Decorative Flip-Clock Style Counter */}
           <div
-            className="flex flex-wrap sm:flex-nowrap items-center justify-center gap-3 sm:gap-4 max-w-3xl mx-auto"
+            className="grid grid-cols-2 sm:flex sm:flex-nowrap items-center justify-center gap-3 sm:gap-4 max-w-3xl mx-auto"
             aria-live="off"
           >
             {units.map((unit, idx) => (
               <React.Fragment key={unit.key}>
                 <div
-                  className={`relative flex-1 min-w-[125px] sm:min-w-0 max-w-[165px] rounded-2xl p-4 sm:p-6 transition-transform duration-300 hover:-translate-y-1 ${
+                  className={`relative w-full sm:flex-1 sm:max-w-[165px] rounded-2xl p-4 sm:p-6 transition-transform duration-300 hover:-translate-y-1 ${
                     unit.highlight
                       ? 'bg-gradient-to-b from-rose-500 to-pink-600 text-white shadow-lg shadow-rose-200/80 ring-2 ring-rose-300/60'
                       : 'bg-gradient-to-b from-rose-50/70 via-white to-rose-50/40 text-slate-800 border border-rose-200/90 shadow-md'

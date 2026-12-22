@@ -105,27 +105,27 @@ const StoryItem: React.FC<{ milestone: typeof storyMilestones[0]; isLast: boolea
   return (
     <>
       <div className="relative">
-        <div className="flex items-start space-x-6">
+        <div className="flex items-start gap-3 sm:gap-6">
 
           {/* Card */}
-          <div className="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 w-full">
-            <p className="text-sm text-rose-600 font-semibold">{milestone.date}</p>
+          <div className="bg-white p-4 sm:p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 flex-1 min-w-0">
+            <p className="text-xs sm:text-sm text-rose-600 font-semibold">{milestone.date}</p>
 
             {/* Photo */}
             {milestone.photo && (
-              <div className="mt-4">
+              <div className="mt-3 sm:mt-4">
                 <img
                   src={milestone.photo}
                   alt={milestone.title}
                   onClick={openFullscreen}
-                  className="w-full h-64 object-cover rounded-lg shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer hover:scale-[1.02]"
+                  className="w-full h-48 sm:h-64 object-cover rounded-lg shadow-md hover:shadow-lg transition-all duration-300 cursor-pointer hover:scale-[1.02]"
                 />
               </div>
             )}
 
             {/* Video */}
             {milestone.video && (
-              <div className="mt-4 bg-black rounded-lg overflow-hidden shadow-md flex items-center justify-center">
+              <div className="mt-3 sm:mt-4 bg-black rounded-lg overflow-hidden shadow-md flex items-center justify-center">
                 <video
                   src={milestone.video}
                   poster="/images/thumbnail_kyniem02.jpg"
@@ -141,10 +141,10 @@ const StoryItem: React.FC<{ milestone: typeof storyMilestones[0]; isLast: boolea
               </div>
             )}
 
-            <h3 className="font-sans text-2xl text-slate-800 mt-1 mb-2 font-medium">{milestone.title}</h3>
+            <h3 className="font-sans text-xl sm:text-2xl text-slate-800 mt-2 mb-2 font-medium leading-snug">{milestone.title}</h3>
 
             {/* Description with expand/collapse */}
-            <div className="text-slate-600 leading-relaxed font-sans">
+            <div className="text-sm sm:text-base text-slate-600 leading-relaxed font-sans">
               {isExpanded ? milestone.fullDescription : milestone.shortDescription}
             </div>
 
@@ -172,11 +172,11 @@ const StoryItem: React.FC<{ milestone: typeof storyMilestones[0]; isLast: boolea
           </div>
 
           {/* Vertical line - hidden on the last item */}
-          {!isLast && <div className="absolute top-5 right-5 h-full w-0.5 bg-rose-200" style={{ transform: 'translateX(-50%)' }}></div>}
+          {!isLast && <div className="absolute top-5 right-[18px] sm:right-6 h-full w-0.5 bg-rose-200 translate-x-1/2"></div>}
 
           {/* Icon */}
-          <div className="z-10 bg-rose-500 text-white p-3 rounded-full shadow-lg flex-shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <div className="relative z-[1] bg-rose-500 text-white p-2 sm:p-3 rounded-full shadow-lg flex-shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={milestone.icon} />
             </svg>
           </div>
@@ -213,16 +213,16 @@ const StoryItem: React.FC<{ milestone: typeof storyMilestones[0]; isLast: boolea
 
 const OurStory: React.FC = () => {
   return (
-    <section id="story" className="py-20 md:py-28 bg-rose-50">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-12 md:mb-16">
+    <section id="story" className="py-16 md:py-28 bg-rose-50">
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="text-center mb-10 md:mb-16">
           <h2 className="font-vietnamese-script text-2xl md:text-5xl text-slate-700 mb-4">
             Câu chuyện tình yêu
           </h2>
           <div className="w-24 h-1 bg-rose-300 mx-auto mt-4"></div>
         </div>
 
-        <div className="max-w-3xl mx-auto space-y-12">
+        <div className="max-w-3xl mx-auto space-y-8 sm:space-y-12">
           {storyMilestones.map((milestone, index) => (
             <StoryItem
               key={index}

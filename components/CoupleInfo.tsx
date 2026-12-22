@@ -2,8 +2,8 @@ import React from 'react';
 
 const CoupleInfo: React.FC = () => {
     return (
-        <section id="couple" className="py-20 md:py-28 bg-white">
-            <div className="container mx-auto px-6">
+        <section id="couple" className="py-16 md:py-28 bg-white">
+            <div className="container mx-auto px-4 sm:px-6">
                 {/* Section Header */}
                 <div className="text-center mb-12 md:mb-16">
                     <h2 className="font-vietnamese-script text-2xl md:text-5xl text-slate-700 mb-4">
@@ -17,13 +17,13 @@ const CoupleInfo: React.FC = () => {
                 </div>
 
                 {/* Couple Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 max-w-5xl mx-auto">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 md:gap-12 max-w-5xl mx-auto">
                     {/* Groom Card */}
-                    <div className="bg-rose-50 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                    <div className="bg-rose-50 rounded-2xl p-5 sm:p-8 shadow-lg hover:shadow-xl transition-shadow duration-300">
                         <div className="text-center">
                             {/* Photo */}
-                            <div className="mb-6 flex justify-center">
-                                <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-rose-300 shadow-lg">
+                            <div className="mb-5 sm:mb-6 flex justify-center">
+                                <div className="w-36 h-36 sm:w-48 sm:h-48 rounded-full overflow-hidden border-4 border-rose-300 shadow-lg">
                                     <img
                                         src="/images/tuannq.gif"
                                         alt="Nguyễn Quốc Tuấn"
@@ -33,8 +33,8 @@ const CoupleInfo: React.FC = () => {
                             </div>
 
                             {/* Name */}
-                            <h3 className="text-3xl text-slate-800 mb-4">
-                                <span className="font-bold">Chú rể:    </span>
+                            <h3 className="text-2xl sm:text-3xl text-slate-800 mb-3 sm:mb-4">
+                                <span className="font-bold">Chú rể: </span>
                                 <span className="font-script">Nguyễn Quốc Tuấn</span>
                             </h3>
 
@@ -49,7 +49,7 @@ const CoupleInfo: React.FC = () => {
                             </div> */}
 
                             {/* Description */}
-                            <p className="text-slate-600 italic leading-relaxed">
+                            <p className="text-sm sm:text-base text-slate-600 italic leading-relaxed">
                                 Tốt nghiệp Tiến sĩ Tin học tại Nhật Bản, Tuấn là chàng trai trầm tính, điềm đạm nhưng luôn ấm áp và tinh tế trong cách đối đãi với mọi người.
                                 Với châm ngôn “nói ít, làm nhiều”, Tuấn luôn suy nghĩ thấu đáo và tỉ mỉ trong từng hành động.
                                 Sự chững chạc và trách nhiệm khiến Tuấn trở thành điểm tựa vững vàng cho những người thân yêu.
@@ -64,11 +64,11 @@ const CoupleInfo: React.FC = () => {
                     </div>
 
                     {/* Bride Card */}
-                    <div className="bg-rose-50 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                    <div className="bg-rose-50 rounded-2xl p-5 sm:p-8 shadow-lg hover:shadow-xl transition-shadow duration-300">
                         <div className="text-center">
                             {/* Photo */}
-                            <div className="mb-6 flex justify-center">
-                                <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-rose-300 shadow-lg">
+                            <div className="mb-5 sm:mb-6 flex justify-center">
+                                <div className="w-36 h-36 sm:w-48 sm:h-48 rounded-full overflow-hidden border-4 border-rose-300 shadow-lg">
                                     <img
                                         src="/images/anhptv.gif"
                                         alt="Phạm Thị Vân Anh"
@@ -78,7 +78,7 @@ const CoupleInfo: React.FC = () => {
                             </div>
 
                             {/* Name */}
-                            <h3 className="text-3xl text-slate-800 mb-4">
+                            <h3 className="text-2xl sm:text-3xl text-slate-800 mb-3 sm:mb-4">
                                 <span className="font-bold">Cô dâu: </span>
                                 <span className="font-script">Phạm Thị Vân Anh</span>
                             </h3>
@@ -94,7 +94,7 @@ const CoupleInfo: React.FC = () => {
                             </div> */}
 
                             {/* Description */}
-                            <p className="text-slate-600 italic leading-relaxed">
+                            <p className="text-sm sm:text-base text-slate-600 italic leading-relaxed">
                                 Tốt nghiệp Đại học Ngoại Thương, Vân Anh là cô gái năng động, hoạt bát và hướng ngoại.
                                 Nụ cười rạng rỡ cùng nguồn năng lượng tích cực của Vân Anh luôn khiến mọi người cảm thấy vui vẻ và được tiếp thêm tinh thần.
                                 Với sự tinh tế và khéo léo trong cách giao tiếp, Vân Anh dễ dàng tạo dựng sự gắn kết và thiện cảm ở bất kỳ nơi nào.

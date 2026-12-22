@@ -70,44 +70,45 @@ const GiftBox: React.FC = () => {
                         onClick={(e) => e.stopPropagation()}
                     >
                         {/* Header */}
-                        <div className="bg-rose-500 text-white p-6 rounded-t-2xl relative">
+                        <div className="bg-rose-500 text-white p-4 sm:p-6 rounded-t-2xl relative">
                             <button
                                 onClick={() => setIsModalOpen(false)}
-                                className="absolute top-4 right-4 text-white hover:text-rose-100 transition-colors"
+                                aria-label="Đóng hộp mừng cưới"
+                                className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 text-white hover:text-rose-100 transition-colors p-1"
                             >
                                 <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                                 </svg>
                             </button>
-                            <div className="flex items-center justify-center gap-3">
-                                <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <div className="flex items-center justify-center gap-2.5 sm:gap-3 pr-6">
+                                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 sm:h-8 sm:w-8 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
                                 </svg>
-                                <h2 className="font-vietnamese-script md:text-4xl mb-1">
-
-                                    Hộp mừng cưới</h2>
+                                <h2 className="font-vietnamese-script text-2xl sm:text-3xl md:text-4xl mb-0.5">
+                                    Hộp mừng cưới
+                                </h2>
                             </div>
                         </div>
 
                         {/* Content */}
-                        <div className="p-6 md:p-8">
-                            <p className="text-center font-verdana text-slate-600 mb-8 italic text-xl">
+                        <div className="p-4 sm:p-6 md:p-8">
+                            <p className="text-center font-verdana text-slate-600 mb-6 sm:mb-8 italic text-base sm:text-lg md:text-xl">
                                 Thật hạnh phúc khi được chia sẻ niềm vui cùng bạn trong ngày trọng đại này!
                             </p>
 
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                                 {/* Bride Card */}
-                                <div className="border-4 border-rose-400 rounded-xl p-6 bg-rose-50">
-                                    <h3 className="text-xl font-bold text-center text-slate-800 mb-4">
+                                <div className="border-4 border-rose-400 rounded-xl p-4 sm:p-6 bg-rose-50">
+                                    <h3 className="text-lg sm:text-xl font-bold text-center text-slate-800 mb-4">
                                         Mừng Cưới Đến {groomInfo.name}
                                     </h3>
 
                                     {/* QR Code */}
-                                    <div className="bg-white p-4 rounded-lg mb-4 flex items-center justify-center">
+                                    <div className="bg-white p-3 sm:p-4 rounded-lg mb-4 flex items-center justify-center">
                                         <img
                                             src={groomInfo.qrCode}
                                             alt={`QR Code ${groomInfo.name}`}
-                                            className="w-64 h-64 object-contain cursor-pointer hover:opacity-80 transition-opacity"
+                                            className="w-full max-w-[240px] aspect-square object-contain cursor-pointer hover:opacity-80 transition-opacity"
                                             onClick={() => handleQRClick(groomInfo.qrCode)}
                                             title="Click để xem kích thước đầy đủ"
                                             onError={(e) => {
@@ -140,17 +141,17 @@ const GiftBox: React.FC = () => {
                                 </div>
 
                                 {/* Groom Card */}
-                                <div className="border-4 border-rose-400 rounded-xl p-6 bg-rose-50">
-                                    <h3 className="text-xl font-bold text-center text-slate-800 mb-4">
+                                <div className="border-4 border-rose-400 rounded-xl p-4 sm:p-6 bg-rose-50">
+                                    <h3 className="text-lg sm:text-xl font-bold text-center text-slate-800 mb-4">
                                         Mừng Cưới Đến {brideInfo.name}
                                     </h3>
 
                                     {/* QR Code */}
-                                    <div className="bg-white p-4 rounded-lg mb-4 flex items-center justify-center">
+                                    <div className="bg-white p-3 sm:p-4 rounded-lg mb-4 flex items-center justify-center">
                                         <img
                                             src={brideInfo.qrCode}
                                             alt={`QR Code ${brideInfo.name}`}
-                                            className="w-64 h-64 object-contain cursor-pointer hover:opacity-80 transition-opacity"
+                                            className="w-full max-w-[240px] aspect-square object-contain cursor-pointer hover:opacity-80 transition-opacity"
                                             onClick={() => handleQRClick(brideInfo.qrCode)}
                                             title="Click để xem kích thước đầy đủ"
                                             onError={(e) => {
@@ -207,11 +208,12 @@ const GiftBox: React.FC = () => {
                     className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black bg-opacity-90 backdrop-blur-sm"
                     onClick={closeFullSizeQR}
                 >
-                    <div className="relative max-w-2xl w-full">
+                    <div className="relative max-w-md w-full flex flex-col items-center">
                         {/* Close Button */}
                         <button
                             onClick={closeFullSizeQR}
-                            className="absolute -top-12 right-0 text-white hover:text-rose-300 transition-colors"
+                            aria-label="Đóng mã QR phóng to"
+                            className="self-end mb-2 p-1.5 text-white hover:text-rose-300 transition-colors"
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -219,7 +221,7 @@ const GiftBox: React.FC = () => {
                         </button>
 
                         {/* QR Code Image */}
-                        <div className="bg-white p-8 rounded-2xl shadow-2xl">
+                        <div className="bg-white p-5 sm:p-8 rounded-2xl shadow-2xl w-full">
                             <img
                                 src={fullSizeQR}
                                 alt="QR Code Full Size"

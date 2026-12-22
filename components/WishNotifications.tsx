@@ -101,15 +101,15 @@ const WishNotifications: React.FC = () => {
     if (!currentWish) return null;
 
     return (
-        <div className="fixed top-20 left-1/2 -translate-x-1/2 md:left-auto md:right-4 md:translate-x-0 z-40 max-w-sm w-11/12 md:w-auto">
+        <div className="fixed top-[68px] sm:top-20 left-1/2 -translate-x-1/2 md:left-auto md:right-4 md:translate-x-0 z-40 max-w-sm w-[calc(100%-1.5rem)] sm:w-11/12 md:w-auto pointer-events-none">
             <div
                 className={`
                     bg-white/90 backdrop-blur-md 
                     border border-rose-200 
                     rounded-lg shadow-xl 
-                    p-4
+                    p-3 sm:p-4
                     transition-all duration-500
-                    ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'}
+                    ${isVisible ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-4 pointer-events-none'}
                 `}
             >
                 <div className="flex items-start gap-3">

@@ -519,7 +519,7 @@ const GuestbookPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-3 pt-1">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
                 {submitSuccess ? (
                   <p className="text-xs sm:text-sm text-emerald-600 font-medium">
                     ✓ Đã gửi lời chúc thành công! Cảm ơn bạn rất nhiều 💕
@@ -532,7 +532,7 @@ const GuestbookPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-6 py-2.5 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-sm font-semibold shadow-sm transition-colors disabled:opacity-50"
+                  className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-sm font-semibold shadow-sm transition-colors disabled:opacity-50"
                 >
                   {isSubmitting ? 'Đang gửi...' : 'Gửi lời chúc'}
                 </button>

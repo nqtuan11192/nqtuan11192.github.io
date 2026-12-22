@@ -175,7 +175,7 @@ const MapModal: React.FC<MapModalProps> = ({ isOpen, onClose, mapEmbed, title })
                 </div>
 
                 {/* Map Container */}
-                <div className="relative w-full h-[500px]">
+                <div className="relative w-full h-[65vh] sm:h-[500px]">
                     <iframe
                         src={mapEmbed}
                         width="100%"
@@ -315,16 +315,16 @@ const EventCard: React.FC<EventCardProps> = ({ event, onShowMap }) => {
             </div>
 
             {/* Event Details */}
-            <div className="p-6">
+            <div className="p-4 sm:p-6">
                 {/* Title */}
                 <h3 className="font-vietnamese-script text-lg text-slate-700 mb-4 tracking-wide text-center">
                     {event.title}
                 </h3>
 
-                {/* Calendar Card and Google Calendar Embed */}
-                <div className="flex flex-col md:flex-row gap-4 mb-4 items-stretch">
+                {/* Calendar Card and Month Calendar */}
+                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-4 items-stretch">
                     {/* Calendar Card */}
-                    <div className="flex-shrink-0 w-full md:w-auto min-h-[160px]">
+                    <div className="flex-shrink-0 w-full sm:w-auto min-h-[150px] sm:min-h-[160px]">
                         <CalendarCard
                             month={event.month}
                             day={event.day}
@@ -334,7 +334,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, onShowMap }) => {
                     </div>
 
                     {/* Custom Month Calendar */}
-                    <div className="flex-1 w-full min-h-[160px]">
+                    <div className="flex-1 w-full min-h-[150px] sm:min-h-[160px]">
                         <MonthCalendar eventDate={event.day} />
                     </div>
                 </div>
@@ -361,9 +361,9 @@ const EventCard: React.FC<EventCardProps> = ({ event, onShowMap }) => {
                     <div className="flex gap-2">
                         <button
                             onClick={() => addToCalendar(event)}
-                            className="flex-1 py-2 px-4 border-2 border-slate-300 text-slate-700 rounded-full hover:bg-slate-50 transition-colors duration-200 flex items-center justify-center text-sm md:text-base"
+                            className="flex-1 py-2 px-3 sm:px-4 border-2 border-slate-300 text-slate-700 rounded-full hover:bg-slate-50 transition-colors duration-200 flex items-center justify-center text-xs sm:text-sm md:text-base whitespace-nowrap"
                         >
-                            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 sm:h-5 sm:w-5 mr-1.5 sm:mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>
                             Thêm lịch
@@ -371,9 +371,9 @@ const EventCard: React.FC<EventCardProps> = ({ event, onShowMap }) => {
 
                         <button
                             onClick={() => onShowMap(event)}
-                            className="flex-1 py-2 px-4 bg-rose-500 text-white rounded-full hover:bg-rose-600 transition-colors duration-200 flex items-center justify-center text-sm md:text-base uppercase"
+                            className="flex-1 py-2 px-3 sm:px-4 bg-rose-500 text-white rounded-full hover:bg-rose-600 transition-colors duration-200 flex items-center justify-center text-xs sm:text-sm md:text-base uppercase whitespace-nowrap"
                         >
-                            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 sm:h-5 sm:w-5 mr-1.5 sm:mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
                             </svg>
                             Bản đồ
@@ -416,15 +416,15 @@ const WeddingEvents: React.FC = () => {
     };
 
     return (
-        <section id="event" className="py-20 md:py-28 bg-rose-50">
-            <div className="container mx-auto px-6">
+        <section id="event" className="py-16 md:py-24 bg-rose-50">
+            <div className="container mx-auto px-4 sm:px-6">
                 {/* Section Header */}
-                <div className="text-center mb-12 md:mb-16">
+                <div className="text-center mb-10 md:mb-16">
                     <h2 className="font-vietnamese-script text-2xl md:text-5xl text-slate-700 mb-4">
                         Thiệp Mời Cưới
                     </h2>
                     <div className="w-24 h-0.5 bg-rose-400 mx-auto mb-4"></div>
-                    <p className="text-slate-500 italic max-w-2xl mx-auto text-xl">
+                    <p className="text-slate-500 italic max-w-2xl mx-auto text-base sm:text-lg md:text-xl">
                         Gia đình trân trọng kính mời Quý Khách
                         đến tham dự lễ Vu Quy và lễ Thành Hôn. <br />
                         Sự hiện diện của Quý Khách
@@ -433,8 +433,8 @@ const WeddingEvents: React.FC = () => {
                     </p>
                 </div>
 
-                {/* Events Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+                {/* Events Grid (2x2 on tablet/desktop so CalendarCard + MonthCalendar stay spacious) */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-5xl mx-auto">
                     {events.map((event, index) => (
                         <div key={index} id={event.id}>
                             <EventCard event={event} onShowMap={handleShowMap} />
