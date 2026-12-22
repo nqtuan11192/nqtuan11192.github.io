@@ -11,13 +11,13 @@ const VideoCard: React.FC<{ video: WeddingVideoItem }> = ({ video }) => {
   const hasEmbed = hasYoutube || hasGoogleDrive;
 
   const embedUrl = hasYoutube
-    ? `https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0&playsinline=1`
+    ? `https://www.youtube.com/embed/${video.youtubeId}?autoplay=1&rel=0&fs=1`
     : hasGoogleDrive
       ? `https://drive.google.com/file/d/${video.googleDriveId}/preview`
       : '';
 
   return (
-    <article className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 overflow-hidden border border-rose-100 p-4 sm:p-6">
+    <article className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 border border-rose-100 p-4 sm:p-6">
       {/* Header above video */}
       <div className="mb-3 sm:mb-4">
         <p className="text-xs sm:text-sm font-semibold text-rose-600">
@@ -28,8 +28,8 @@ const VideoCard: React.FC<{ video: WeddingVideoItem }> = ({ video }) => {
         </h3>
       </div>
 
-      {/* Responsive 16:9 YouTube / Video Frame */}
-      <div className="relative aspect-video w-full bg-black rounded-xl overflow-hidden shadow-md">
+      {/* Responsive 16:9 YouTube / Video Frame (no overflow-hidden so Safari/iOS fullscreen works reliably) */}
+      <div className="relative aspect-video w-full bg-black rounded-xl shadow-md">
         {hasLocalVideo ? (
           <video
             src={video.src}
@@ -39,7 +39,7 @@ const VideoCard: React.FC<{ video: WeddingVideoItem }> = ({ video }) => {
             playsInline
             width={1280}
             height={720}
-            className="w-full h-full object-contain"
+            className="w-full h-full object-contain rounded-xl"
           >
             Trình duyệt của bạn không hỗ trợ phát video.
           </video>
@@ -48,8 +48,8 @@ const VideoCard: React.FC<{ video: WeddingVideoItem }> = ({ video }) => {
             <iframe
               src={embedUrl}
               title={video.title}
-              className="absolute inset-0 w-full h-full border-0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+              className="absolute inset-0 w-full h-full border-0 rounded-xl"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
             />
@@ -57,7 +57,7 @@ const VideoCard: React.FC<{ video: WeddingVideoItem }> = ({ video }) => {
             <button
               type="button"
               onClick={() => setIsLoaded(true)}
-              className="group relative w-full h-full block text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-500"
+              className="group relative w-full h-full block text-left rounded-xl overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-500"
               aria-label={`Phát video ${video.title}`}
             >
               <img
