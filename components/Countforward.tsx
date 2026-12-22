@@ -78,7 +78,7 @@ const Countforward: React.FC = () => {
         aria-hidden="true"
       />
 
-      <div className="container mx-auto px-4 sm:px-6 max-w-5xl relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 max-w-5xl relative">
         {/* Horizontal Family Milestones Timeline (above clock) */}
         <MilestonesTimeline />
 

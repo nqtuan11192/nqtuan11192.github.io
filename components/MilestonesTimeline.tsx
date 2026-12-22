@@ -123,7 +123,7 @@ const MilestonesTimeline: React.FC = () => {
                 </div>
 
                 {/* Timeline Node Dot */}
-                <div className="relative z-10 mb-4 flex items-center justify-center">
+                <div className="relative z-[1] mb-4 flex items-center justify-center">
                   {isSpecial && (
                     <span
                       className="animate-ping absolute inline-flex h-5 w-5 rounded-full bg-rose-300 opacity-60"
