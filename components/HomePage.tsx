@@ -4,6 +4,7 @@ import HeroSlider from './HeroSlider';
 import CoupleInfo from './CoupleInfo';
 import OurStory from './OurStory';
 import Guestbook from './Guestbook';
+import Countforward from './Countforward';
 import WishNotifications from './WishNotifications';
 import SakuraFalling from './SakuraFalling';
 import WeddingVideos from './WeddingVideos';
@@ -93,6 +94,7 @@ const HomePage: React.FC = () => {
 
             <WeddingVideos />
             <Guestbook />
+            <Countforward />
         </>
     );
 };
