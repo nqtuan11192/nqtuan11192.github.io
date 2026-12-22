@@ -35,8 +35,8 @@ const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
 
-  // Check if we're on the album page
-  const isAlbumPage = location.pathname === '/album';
+  // Use solid rose header on subpages (album, guestbook, event details)
+  const isSubPage = location.pathname !== '/';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -79,7 +79,7 @@ const Header: React.FC = () => {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${isAlbumPage || isScrolled
+      className={`sticky top-0 z-50 w-full transition-all duration-300 ${isSubPage || isScrolled
         ? 'bg-rose-500 shadow-md'
         : 'bg-rose-500/15 backdrop-blur-lg shadow-lg border-b border-white/30'
         }`}
