@@ -3,9 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import HeroSlider from './HeroSlider';
 import CoupleInfo from './CoupleInfo';
 import Countdown from './Countdown';
-import WeddingEvents from './WeddingEvents';
 import OurStory from './OurStory';
-import RSVP from './RSVP';
 import Guestbook from './Guestbook';
 import WishNotifications from './WishNotifications';
 import SakuraFalling from './SakuraFalling';
@@ -96,8 +94,6 @@ const HomePage: React.FC = () => {
 
             <WeddingVideos />
             <Countdown />
-            <WeddingEvents />
-            <RSVP />
             <Guestbook />
         </>
     );
