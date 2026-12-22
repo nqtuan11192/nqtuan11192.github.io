@@ -17,6 +17,7 @@ const albumLinks = [
 ];
 
 const archivedLinks = [
+  { href: '/archived#countdown', label: 'Đếm ngược ngày cưới', subtitle: '31/12/2025 · 12/11 Ất Tỵ' },
   { href: '/archived#event', label: 'Thiệp mời cưới', subtitle: 'Yên Bái (21/12) & Hà Nội (31/12)' },
   { href: '/archived#rsvp', label: 'Xác nhận tham dự', subtitle: 'Biểu mẫu RSVP ngày cưới' },
   { href: '/archived#giftbox', label: 'Hộp mừng cưới', subtitle: 'Thông tin mừng cưới' },

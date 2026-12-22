@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import WeddingEvents from './WeddingEvents';
+import Countdown from './Countdown';
 import RSVP from './RSVP';
 import SakuraFalling from './SakuraFalling';
 
@@ -78,6 +79,12 @@ const ArchivedPage: React.FC = () => {
 
           <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
             <a
+              href="#countdown"
+              className="px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 font-medium transition-colors"
+            >
+              Đếm ngược
+            </a>
+            <a
               href="#event"
               className="px-3 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-700 font-medium transition-colors"
             >
@@ -115,7 +122,10 @@ const ArchivedPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 1. Thiệp mời cưới */}
+      {/* 1. Đếm ngược ngày trọng đại */}
+      <Countdown />
+
+      {/* 2. Thiệp mời cưới */}
       <WeddingEvents />
 
       {/* 2. Xác nhận tham dự (RSVP) */}

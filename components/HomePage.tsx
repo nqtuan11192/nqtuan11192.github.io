@@ -2,7 +2,6 @@ import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import HeroSlider from './HeroSlider';
 import CoupleInfo from './CoupleInfo';
-import Countdown from './Countdown';
 import OurStory from './OurStory';
 import Guestbook from './Guestbook';
 import WishNotifications from './WishNotifications';
@@ -93,7 +92,6 @@ const HomePage: React.FC = () => {
             </section>
 
             <WeddingVideos />
-            <Countdown />
             <Guestbook />
         </>
     );
