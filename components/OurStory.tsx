@@ -125,12 +125,15 @@ const StoryItem: React.FC<{ milestone: typeof storyMilestones[0]; isLast: boolea
 
             {/* Video */}
             {milestone.video && (
-              <div className="mt-4">
+              <div className="mt-4 bg-black rounded-lg overflow-hidden shadow-md flex items-center justify-center">
                 <video
                   src={milestone.video}
                   poster="/images/thumbnail_kyniem02.jpg"
                   controls
-                  className="w-full h-64 object-cover rounded-lg shadow-md hover:shadow-lg transition-all duration-300"
+                  preload="metadata"
+                  width={1080}
+                  height={800}
+                  className="w-full max-h-[420px] object-contain mx-auto"
                   playsInline
                 >
                   Your browser does not support the video tag.
